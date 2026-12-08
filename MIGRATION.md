@@ -39,10 +39,10 @@ Bundle содержит **секреты** (`.env`, пароль PostgreSQL в U
 
 ## 3. Старый сервер: собрать bundle
 
-Остановите worker'ы, чтобы не было новых записей во время копирования (web можно оставить):
+Для согласованной копии (`web/chroma_db`, `runtime`) остановите все задачи GeNA на время экспорта. Это короткое окно обслуживания; если простой недопустим, можно остановить только worker'ы, но ChromaDB может попасть в момент записи.
 
 ```powershell
-Stop-ScheduledTask -TaskName GeNA2Worker, GeNA2Worker2, GeNA2Worker3
+Stop-ScheduledTask -TaskName GeNA2Watchdog, GeNA2, GeNA2Worker, GeNA2Worker2, GeNA2Worker3
 ```
 
 Соберите bundle (лучше на отдельный диск, не на системный):
@@ -66,10 +66,10 @@ Get-ChildItem D:\gena-backup
 Get-Content D:\gena-backup\gena-runtime-*.zip.sha256
 ```
 
-Запустите worker'ы обратно:
+Запустите задачи обратно:
 
 ```powershell
-Start-ScheduledTask -TaskName GeNA2Worker, GeNA2Worker2, GeNA2Worker3
+Start-ScheduledTask -TaskName GeNA2, GeNA2Worker, GeNA2Worker2, GeNA2Worker3, GeNA2Watchdog
 ```
 
 Если `pg_dump` не найден, укажите PostgreSQL в PATH или запустите вручную:
@@ -210,7 +210,7 @@ Start-ScheduledTask -TaskName 'GeNA2Watchdog'
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:5001/health
-Get-ScheduledTask -TaskName 'GeNA2*' | Select-Object TaskName, State
+Get-ScheduledTask | Where-Object TaskName -like 'GeNA2*' | Select-Object TaskName, State
 Get-NetTCPConnection -LocalPort 5001 -State Listen
 ```
 
@@ -254,7 +254,7 @@ Get-Content C:\GeNA2\logs\watchdog.log -Tail 20
 ```powershell
 git clone https://github.com/GG1KENOBI/media_parser_ru-public.git C:\GeNA2
 cd C:\GeNA2
-copy .env.example .env
+Copy-Item .env.example .env
 # заполнить .env
 python -m pip install -r requirements.txt
 cd frontend; npm ci; npm run build; cd ..
