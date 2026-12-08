@@ -56,7 +56,8 @@ Start-ScheduledTask -TaskName GeNA2
 - Доставка: старые `scheduler_gui.py` / `sync_gui.py` остановлены, задача
   `Копирование сводок на сводка3а` отключена. Расписание и журнал — в разделе
   «Доставка».
-- Redis не используется: `tasks_mode: memory`.
+- Redis используется в production: локальная служба `Redis` на 125,
+  `tasks_mode: redis`, несколько worker'ов.
 - Подробно: `docs/native-windows.md`.
 
 ## Обновление кода
@@ -66,3 +67,11 @@ Start-ScheduledTask -TaskName GeNA2
    `web\chroma_db`, `web\gena.db`.
 3. `pip install -r requirements.txt` при изменениях зависимостей.
 4. Запустить задачу и проверить `/health`.
+
+## Перенос на новый сервер
+
+Полный код лежит в публичном репозитории
+<https://github.com/GG1KENOBI/media_parser_ru-public>. Runtime-данные
+(PostgreSQL, `.env`, модели, RAG-индекс) переносятся отдельным bundle.
+
+Пошаговая инструкция: [`MIGRATION.md`](MIGRATION.md).

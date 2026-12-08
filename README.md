@@ -84,6 +84,14 @@ USE_WAITRESS=1 PORT=5000 python -m web.app
 Production-настройки, HTTPS, systemd/nginx и бэкапы — в
 [`docs/deployment.md`](docs/deployment.md).
 
+## Перенос на другой сервер
+
+Весь код и инструкция по переносу — в публичном репозитории
+<https://github.com/GG1KENOBI/media_parser_ru-public>. Runtime-данные
+(PostgreSQL, `.env`, ML-модели, RAG-индекс) собираются в отдельный bundle.
+
+См. [`MIGRATION.md`](MIGRATION.md).
+
 ## Модель сводок
 
 Сейчас используется `qwen3.6:latest` на Ollama 113 (эмбеддинги RAG — там же).

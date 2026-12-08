@@ -1,0 +1,3 @@
+﻿GeNA 2.0 native deployment
+source: git (public mirror)
+updated: 2026-12-08
