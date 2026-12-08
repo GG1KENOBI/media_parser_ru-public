@@ -29,7 +29,7 @@ import tempfile
 import zipfile
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 ROOT_DEFAULT = Path(__file__).resolve().parent.parent
 MODEL_GLOB = 'models*'
@@ -113,6 +113,24 @@ def parse_db_url(url: str) -> dict[str, str] | None:
     return parts
 
 
+def resolve_db_url(env: dict[str, str]) -> str:
+    """GENA_STATE_DB, либо собирает URL из GENA_DB_* (на случай пустого state)."""
+    url = env.get('GENA_STATE_DB', '').strip()
+    if url:
+        return url
+    user = env.get('GENA_DB_USER', '').strip()
+    password = env.get('GENA_DB_PASS', '').strip()
+    host = env.get('GENA_DB_HOST', '').strip()
+    database = env.get('GENA_DB_NAME', '').strip()
+    port = env.get('GENA_DB_PORT', '5432').strip() or '5432'
+    if user and host and database:
+        return (
+            f'postgresql://{quote(user, safe="")}:{quote(password, safe="")}@'
+            f'{host}:{port}/{quote(database, safe="")}'
+        )
+    return ''
+
+
 def find_pg_tool(name: str) -> str | None:
     found = shutil.which(name)
     if found:
@@ -150,9 +168,9 @@ def copy_file(src: Path, dst: Path) -> None:
 
 
 def dump_state_db(env: dict[str, str], stage: Path) -> dict[str, str] | None:
-    url = env.get('GENA_STATE_DB', '')
+    url = resolve_db_url(env)
     if not url:
-        log('WARN: GENA_STATE_DB is empty, state database dump skipped')
+        log('WARN: GENA_STATE_DB/GENA_DB_* is empty, state database dump skipped')
         return None
     db = parse_db_url(url)
     if not db:
@@ -453,7 +471,7 @@ def import_bundle(args: argparse.Namespace) -> int:
         if logs.exists():
             copy_tree(logs, target / 'logs')
 
-        state_url = args.state_db_url or read_env(target / '.env').get('GENA_STATE_DB', '')
+        state_url = args.state_db_url or resolve_db_url(read_env(target / '.env'))
         if args.state_db_url:
             write_env_value(target / '.env', 'GENA_STATE_DB', args.state_db_url)
             host = (parse_db_url(args.state_db_url) or {}).get('host')
