@@ -139,6 +139,27 @@ $env:PGPASSWORD = '<пароль>'
     D:\gena-backup\gena-runtime-...\db\state.dump
 ```
 
+### 6.1. Точная копия production static и legacy-состояния
+
+Дополнительно рядом с основным bundle лежит небольшой архив
+`gena-prod-extras-YYYYMMDD.zip` (на 08.12.2026 — `Z:\GeNA2-backup\gena-prod-extras-20261208.zip`).
+В нём:
+
+- `web/static/tg/` — ровно те файлы TG Atlas, которые работали на 125;
+- `web/static/dist/` — ровно тот собранный frontend, который работал на 125;
+- `web/data/tg_taxonomy.json` — production-версия таксономии;
+- `legacy/send_state.json` — файл из `DELIVERY_LEGACY_STATE`;
+- `legacy/log.csv` — старый журнал доставки;
+- `MANIFEST.txt` — пояснения.
+
+Публичный репозиторий содержит более новую версию `web/static/tg` и исходников
+frontend; в нём также есть `web/static/tg/snapshot`, которого не было на 125.
+Если на новом сервере нужна **точная копия 125**, распакуйте extras и скопируйте
+`web/static/tg` поверх клона (каталог `snapshot` при этом можно удалить).
+`send_state.json` положите по пути из `DELIVERY_LEGACY_STATE` или обновите эту
+переменную в `.env`. Обычно импорт legacy-состояния не нужен: таблицы
+`email_deliveries` и `delivery_logs` уже есть в дампе PostgreSQL.
+
 ## 7. Новый сервер: зависимости
 
 ```powershell
