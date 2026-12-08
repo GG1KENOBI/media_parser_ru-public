@@ -50,7 +50,7 @@ Start-ScheduledTask -TaskName GeNA2
   (запросит пароль `user`). Либо не делайте «Выйти из системы», а только
   отключайте RDP-сессию.
 - PostgreSQL: `GENA_DB` на 192.168.10.125 (состояние + таблица `texts`).
-- Redis: локальная служба `Redis` на 125, `tasks_mode: redis`, два worker'а. Docker не используется.
+- Redis: локальная служба `Redis` на 125, `tasks_mode: redis`, несколько worker'ов. Docker не используется.
 - Поиск по ленте ускорен pg_trgm-индексами; при пересоздании БД выполните
   `python C:\GeNA2\scripts\ensure_tg_search_index.py`.
 - Доставка: старые `scheduler_gui.py` / `sync_gui.py` остановлены, задача
