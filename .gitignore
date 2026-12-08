@@ -1,0 +1,51 @@
+__pycache__/
+*.pyc
+*.pyo
+.idea/
+*.exe
+*.log
+data_*.json
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Модели и артефакты обучения
+models*/
+*.pkl
+
+# Резервные копии и окружения
+backups/
+.venv/
+venv/
+.archify/
+
+# Секреты и локальные данные
+.env
+.env.*
+!.env.example
+web/gena.db
+web/gena.db*
+web/chroma_db/
+web/chroma_db*
+logs/
+*.docx
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Generated video/presentation artifacts
+demo_video/
+presentation_assets/
+deploy/uiml_deploy.zip
+
+# One-off Qwen4 research artifacts
+qwen4_after_report.py
+qwen4_after_report.log
+qwen4_benchmark_result.json
+
+# Downloaded AI detector model (not a source file)
+data/ai_detector/
+
+# Пользовательские презентации/черновики, не часть приложения
+2026 минит/

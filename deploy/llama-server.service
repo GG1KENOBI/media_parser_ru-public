@@ -1,0 +1,22 @@
+[Unit]
+Description=GeNA llama-server (ik_llama.cpp, Qwen3.5/3.6 MoE)
+After=network.target
+
+[Service]
+Type=simple
+User=gosha
+Group=gosha
+WorkingDirectory=/home/gosha/llama_bench
+# Приоритет — сводки: 28 физических ядер (8-17 node 0 + 18-35 node 1),
+# память interleave по обоим узлам. Чат забирает только 0-7 на node 0.
+ExecStart=/usr/bin/numactl --physcpubind=8-35 --interleave=all \
+    /home/gosha/llama_bench/ik_llama.cpp/build/bin/llama-server \
+    -m /usr/share/ollama/.ollama/models/blobs/sha256-900dde62fb7ebe8a5a25e35d5b7633f403f226a310965fed51d50f5238ba145a \
+    -t 16 -tb 16 -c 32768 \
+    --chat-template-file /home/gosha/llama_bench/scripts/qwen3_no_think.jinja \
+    --host 0.0.0.0 --port 8082
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

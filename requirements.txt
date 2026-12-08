@@ -1,0 +1,37 @@
+# GeNA 2.0 — зависимости
+# Зафиксировано по локальному окружению; на 125 после установки выполните `pip freeze`
+# и при необходимости уточните версии.
+
+Flask>=3.0,<4
+Flask-Login>=0.6,<0.7
+Flask-SQLAlchemy>=3.1,<4
+Flask-WTF>=1.2,<2
+python-dotenv>=1.0,<2
+
+psycopg2-binary>=2.9,<3
+SQLAlchemy>=2.0,<3
+
+python-docx>=1.1,<2
+scikit-learn>=1.5,<2
+requests>=2.31,<3
+waitress>=3.0,<4
+redis>=5,<6
+rq>=2,<3
+
+chromadb>=1.0,<2
+# AI-детектор русского текста (ONNX, CPU)
+onnxruntime>=1.20,<2
+tokenizers>=0.21,<1
+Markdown>=3.6,<4
+beautifulsoup4>=4.12,<5
+fake-useragent>=2,<3
+pytz>=2024.1
+lxml>=5,<7
+scrapy>=2.11,<3
+selenium>=4.20,<5
+webdriver-manager>=4,<5
+# Word COM для синхронизации DOCX на другой сервер (Windows)
+pywin32>=306; sys_platform == "win32"
+
+# Импорт дампа TG Atlas (scripts/import_tgatlas.py)
+pgdumplib>=3.0,<4

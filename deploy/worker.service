@@ -1,0 +1,20 @@
+[Unit]
+Description=GeNA 2.0 worker + scheduler
+After=network.target redis.service
+Wants=redis.service
+
+[Service]
+Type=simple
+User=gena
+Group=gena
+WorkingDirectory=/opt/gena
+EnvironmentFile=/opt/gena/.env
+Environment=REDIS_URL=redis://127.0.0.1:6379/0
+ExecStart=/opt/gena/.venv/bin/python -m web.worker
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

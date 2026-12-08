@@ -1,0 +1,1156 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Медиа-мониторинг и подготовка информационных сводок">
+      
+      
+      
+      
+        <link rel="prev" href="telegram.html">
+      
+      
+        <link rel="next" href="delivery.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Парсеры и посты TG - GeNA 2.0</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="styles.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#telegram" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="index.html" title="GeNA 2.0" class="md-header__button md-logo" aria-label="GeNA 2.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            GeNA 2.0
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Парсеры и посты TG
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="GeNA 2.0" class="md-nav__button md-logo" aria-label="GeNA 2.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    GeNA 2.0
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="status.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Состояние и план
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="user-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Руководство пользователя
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="technical.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Техническая документация
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="telegram.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telegram-каталог
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Парсеры и посты TG
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="parsers.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Парсеры и посты TG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#parserbi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Парсеры новостей (ParserbI)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Парсеры новостей (ParserbI)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обнаружение и типы парсеров
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Управление источниками
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gui-gena_dbpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отличия от GUI gena_db.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#telegram_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как именно парсятся посты Telegram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#telegram_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Посты Telegram
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Посты Telegram">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tg_transport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Транспорт (TG_TRANSPORT)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vps-relay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VPS-relay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Планировщик и лимиты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Управление каналами
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Текущая выгрузка
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="delivery.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Доставка сводок
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архитектура
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deployment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Развёртывание
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="native-windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Нативный запуск Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Резервное копирование
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#parserbi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Парсеры новостей (ParserbI)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Парсеры новостей (ParserbI)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обнаружение и типы парсеров
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Управление источниками
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gui-gena_dbpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отличия от GUI gena_db.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#telegram_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как именно парсятся посты Telegram
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#telegram_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Посты Telegram
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Посты Telegram">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tg_transport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Транспорт (TG_TRANSPORT)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vps-relay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VPS-relay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Планировщик и лимиты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Управление каналами
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Текущая выгрузка
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="telegram">Парсеры новостей и посты Telegram<a class="headerlink" href="#telegram" title="Permanent link">&para;</a></h1>
+<h2 id="parserbi">Парсеры новостей (ParserbI)<a class="headerlink" href="#parserbi" title="Permanent link">&para;</a></h2>
+<p>Скрипты <code>ParserbI</code> (RSS/HTML/Selenium) подключены как headless-источники.
+Каждый парсер — модуль с <code>get_links()</code> и <code>get_resume(link)</code>; результаты
+пишутся в PostgreSQL <code>texts</code> с дедупом по <code>(PDate, sourceid, caption)</code>
+(через индекс <code>idx_pdate</code>, без полного скана 2 млн строк) и CRC.</p>
+<ul>
+<li>Каждый источник запускается в <strong>отдельном subprocess</strong> с жёстким таймаутом
+  (<code>PARSER_TIMEOUT_SECONDS</code>, по умолчанию 600 с) — сайты могут висеть на
+  запросах без таймаута.</li>
+<li>Таблицы <code>parser_sources</code> (реестр, вкл/выкл, интервал) и <code>parser_runs</code> (история).</li>
+<li>Worker-задача <code>parse_news</code>; планировщик ставит её, когда источникам пора
+  обновиться.</li>
+<li><strong>Расписание по времени</strong>: <code>parser_sources.schedule_times</code> (например,
+  <code>01:00,04:00,08:00,12:00,15:00,18:00,21:00</code>). При первом заполнении оно
+  переносится из <code>ParserbI/config.ini</code> → <code>[Schedule]</code>; редактируется прямо
+  на странице «Парсеры». Если время не задано — используется <code>interval_min</code>.</li>
+<li><strong>Grace-окно</strong> <code>PARSER_GRACE_MINUTES</code> (по умолчанию 60): пропущенный запуск
+  догоняется только в этом окне, чтобы старт приложения не запускал все
+  источники сразу.</li>
+<li><strong>Партия</strong> <code>PARSER_BATCH</code> (по умолчанию 5): за один тик планировщик берёт
+  не более N источников, остальные — следующими тиками.</li>
+<li>Работает и в Redis-режиме (worker), и в локальном fallback (поток web).</li>
+</ul>
+<h3 id="_1">Обнаружение и типы парсеров<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>Приложение сканирует <code>PARSERS_DIR/parserbl_*/*/*.py</code> и находит <strong>41 парсер</strong>
+с <code>get_links()/get_resume()</code> (30 из старого <code>config.ini</code> + 11 дополнительных,
+например ForbesRu, KP, Vzglyad, Rosbalt). Тип определяется по коду:</p>
+<ul>
+<li><code>html</code> — большинство: <code>requests</code> + <code>BeautifulSoup</code> (сайты HTML);</li>
+<li><code>rss</code> — ленты;</li>
+<li><code>selenium</code> — <code>Rosbalt</code> (SPA): нужен Chrome + chromedriver.</li>
+</ul>
+<p>Новые найденные источники добавляются <strong>выключенными</strong> — включите нужные на
+вкладке «Источники». Зависимости парсеров: <code>fake-useragent</code>, <code>pytz</code>, <code>lxml</code>,
+<code>scrapy</code>, <code>selenium</code>, <code>webdriver-manager</code> (уже в <code>requirements.txt</code>).
+В Docker установлены <code>chromium</code>/<code>chromium-driver</code>; на Windows используется
+<code>ParserbI/chromedriver-win64</code>.</p>
+<h3 id="_2">Управление источниками<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>На странице «Парсеры» три вкладки:</p>
+<ul>
+<li><strong>Источники</strong> — добавить/изменить/удалить скрипт (имя, путь относительно
+  <code>PARSERS_DIR</code>, тип, интервал), включить/выключить, запустить один или
+  выбранные, посмотреть статус/ошибку/добавленные.</li>
+<li><strong>Расписание</strong> — сетка <code>источник × время</code>: чекбоксы для стандартных слотов
+  <code>01:00, 04:00, 08:00, 12:00, 15:00, 18:00, 21:00</code> и добавление своих
+  <code>ЧЧ:ММ</code>. Изменения сохраняются сразу. Пустая сетка = запуск по интервалу.</li>
+<li><strong>Запуски и логи</strong> — история <code>parser_runs</code>, у каждого запуска кнопка «Лог»
+  (вывод парсера, вставки, дубли, ошибки).</li>
+</ul>
+<p>Дополнительно:</p>
+<ul>
+<li>badge <strong>«БД ок»</strong> — проверка PostgreSQL (<code>host/database/user</code>);</li>
+<li>кнопка <strong>«Дубликаты»</strong> — удаление дублей по <code>caption</code> во всей <code>texts</code>
+  (только администратор, как в оригинальном <code>gena_db.py</code>);</li>
+<li>таймаут каждого источника — <code>PARSER_TIMEOUT_SECONDS</code> (subprocess);</li>
+<li><code>PARSER_GRACE_MINUTES</code> — окно догоняющего запуска;</li>
+<li><code>PARSER_BATCH</code> — сколько источников брать за один тик планировщика.</li>
+</ul>
+<h3 id="gui-gena_dbpy">Отличия от GUI gena_db.py<a class="headerlink" href="#gui-gena_dbpy" title="Permanent link">&para;</a></h3>
+<p>Перенесено: запуск всех/одного/выбранных, включение/выключение, добавление и
+удаление источников, расписание по времени из <code>config.ini</code>, интервалы,
+история запусков, логи, ошибки, дедуп, таймауты, удаление дублей по caption,
+проверка БД.</p>
+<p>Настройки подключения к БД не редактируются из UI (берутся из <code>.env</code>) —
+это осознанно: менять БД на лету опаснее, чем показать статус и ошибку.
+Автоматическая установка chromedriver для Selenium-парсеров не выполняется.</p>
+<h2 id="telegram_1">Как именно парсятся посты Telegram<a class="headerlink" href="#telegram_1" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>GeNA (worker)
+   │  GET /telegram/channel/&lt;username&gt;   (rsshub)
+   ▼
+RSSHub-зеркало  ──►  t.me/s/&lt;username&gt;  (сервер зеркала имеет доступ к TG)
+   │  RSS: &lt;item&gt;&lt;link&gt;t.me/.../&lt;msg_id&gt;&lt;/link&gt;&lt;pubDate&gt;...&lt;description&gt;HTML
+   ▼
+tg_posts_service._parse_rss
+   │  message_id из ссылки, HTML→текст, дата, (просмотры — если есть)
+   ▼
+tg_posts  (upsert по channel_id+tg_message_id, обновление views)
+</code></pre></div>
+<p>Альтернативы (тот же результат в <code>tg_posts</code>):</p>
+<ul>
+<li><code>relay</code> — наш VPS <code>tools/tg_relay.py</code> сам ходит на <code>t.me/s/</code> и отдаёт JSON;
+  приложение забирает <code>GET /posts?channel=...</code> с токеном.</li>
+<li><code>proxy</code> — приложение ходит на <code>t.me/s/</code> через <code>TG_HTTP_PROXY</code>.</li>
+<li><code>direct</code> — прямой <code>t.me/s/</code>, если IP не заблокирован.</li>
+</ul>
+<p>Инкрементальность: у канала хранится <code>tg_last_message_id</code>; новые посты
+добавляются, существующие обновляют просмотры. Партия — до <code>TG_POSTS_BATCH</code>
+наименее свежих каналов, пауза 1 с.</p>
+<p>Настройка:</p>
+<div class="highlight"><pre><span></span><code>PARSERS_DIR=../ParserbI        # где лежат скрипты parserbl_1/2/3
+PARSER_TIMEOUT_SECONDS=600
+PARSER_GRACE_MINUTES=60
+PARSER_BATCH=5
+</code></pre></div>
+<p>В Docker скрипты нужно смонтировать в контейнер и указать <code>PARSERS_DIR</code>,
+иначе источники будут помечены ошибкой «файл не найден».</p>
+<h2 id="telegram_2">Посты Telegram<a class="headerlink" href="#telegram_2" title="Permanent link">&para;</a></h2>
+<p>Сбор постов каналов каталога в <code>tg_posts</code> (инкрементально, дедуп
+канал+message, обновление просмотров). UI: страница <strong>«Посты TG»</strong> (лента,
+поиск, фильтр по каналу, «Собрать посты») и посты в карточке канала.</p>
+<h3 id="tg_transport">Транспорт (TG_TRANSPORT)<a class="headerlink" href="#tg_transport" title="Permanent link">&para;</a></h3>
+<p>Telegram недоступен с ряда IP, поэтому сбор идёт через настраиваемый транспорт:</p>
+<table>
+<thead>
+<tr>
+<th>Транспорт</th>
+<th>Что делает</th>
+<th>Что нужно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rsshub</code> (по умолчанию)</td>
+<td>публичные зеркала RSSHub (<code>/telegram/channel/&lt;name&gt;</code>)</td>
+<td>ничего, работает без VPS/ключей</td>
+</tr>
+<tr>
+<td><code>relay</code></td>
+<td>свой VPS-relay <code>tools/tg_relay.py</code>, отдаёт JSON</td>
+<td>VPS вне блокировки + <code>TG_RELAY_URL</code>/<code>TG_RELAY_TOKEN</code></td>
+</tr>
+<tr>
+<td><code>proxy</code></td>
+<td><code>t.me/s/</code> через HTTP/SOCKS-прокси</td>
+<td><code>TG_HTTP_PROXY</code></td>
+</tr>
+<tr>
+<td><code>direct</code></td>
+<td><code>t.me/s/</code> напрямую</td>
+<td>доступ к t.me</td>
+</tr>
+</tbody>
+</table>
+<p>Зеркала по умолчанию: <code>rsshub.rssforever.com</code>, <code>hub.slarker.me</code> (проверены,
+отдают RSS постов). Если зеркала умрут — переключитесь на <code>relay</code> или <code>proxy</code>.</p>
+<h3 id="vps-relay">VPS-relay<a class="headerlink" href="#vps-relay" title="Permanent link">&para;</a></h3>
+<p>На VPS, где t.me доступен:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>requests<span class="w"> </span>beautifulsoup4
+<span class="nv">TG_RELAY_TOKEN</span><span class="o">=</span>secret<span class="w"> </span><span class="nv">PORT</span><span class="o">=</span><span class="m">8090</span><span class="w"> </span>python<span class="w"> </span>tools/tg_relay.py
+</code></pre></div>
+<p>В приложении:</p>
+<div class="highlight"><pre><span></span><code>TG_TRANSPORT=relay
+TG_RELAY_URL=http://&lt;vps&gt;:8090
+TG_RELAY_TOKEN=secret
+</code></pre></div>
+<p>Relay отдаёт <code>GET /posts?channel=&lt;name&gt;</code> → <code>{"posts":[...]}</code> и <code>GET /health</code>.
+Токен проверяется по заголовку <code>X-Relay-Token</code>.</p>
+<h3 id="_3">Планировщик и лимиты<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Worker-задача <code>tg_posts</code>; планировщик ставит её каждые <code>TG_POSTS_INTERVAL_MIN</code>
+  (по умолчанию 30 мин).</li>
+<li>За запуск обрабатывается до <code>TG_POSTS_BATCH</code> каналов (наименее свежие),
+  пауза 1 с между каналами — бережём rate-limit.</li>
+<li>Для большей истории/просмотров позже можно добавить MTProto (Telethon)
+  как ещё один транспорт (нужны <code>TG_API_ID/HASH</code> и сессия).</li>
+</ul>
+<h3 id="_4">Управление каналами<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>На странице «Посты TG»:</p>
+<ul>
+<li><strong>Лента</strong> — все посты с поиском и фильтром по каналу.</li>
+<li><strong>Каналы</strong> — все 779 каналов: тема, аудитория, число постов, переключатель
+  мониторинга, индивидуальный интервал (мин), последняя синхронизация,
+  ошибка, кнопка «Собрать сейчас».</li>
+<li><strong>Настройки</strong> — текущий транспорт, зеркала RSSHub/relay, размер партии и
+  интервал планировщика; статистика: всего постов, за сегодня, на мониторинге,
+  синхронизировано, ошибок.</li>
+</ul>
+<p>Мониторинг можно снять с канала (он перестанет попадать в автосбор), не
+удаляя его из каталога. Ручной сбор одного канала не ждёт планировщика.</p>
+<h2 id="_5">Текущая выгрузка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>На момент проверки: <strong>15 210 постов</strong>, из них <strong>392 за 16.11.2026</strong>;
+синхронизировано 70 каналов, 1 канал с ошибкой (RSSHub 503 на одном зеркале).
+Все 779 каналов стоят на мониторинге; сбор идёт партиями по 25.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
+        
+          
+          <a href="telegram.html" class="md-footer__link md-footer__link--prev" aria-label="Назад: Telegram-каталог">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Назад
+              </span>
+              <div class="md-ellipsis">
+                Telegram-каталог
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="delivery.html" class="md-footer__link md-footer__link--next" aria-label="Вперед: Доставка сводок">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Вперед
+              </span>
+              <div class="md-ellipsis">
+                Доставка сводок
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

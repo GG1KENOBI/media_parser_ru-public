@@ -1,0 +1,51 @@
+# Один раз запустить на сервере 125 через RDP в админском PowerShell.
+# Регистрирует web GeNA2 и worker GeNA2Worker с сохранённым паролем user,
+# чтобы они запускались при старте Windows без входа и переживали logoff.
+# Пароль хранит Windows Task Scheduler, в файлы GeNA он не пишется.
+
+$ErrorActionPreference = 'Stop'
+$user = "$env:COMPUTERNAME\user"
+$pythonw = 'C:\Users\user\AppData\Local\Programs\Python\Python312\pythonw.exe'
+
+$cred = Get-Credential -UserName $user `
+    -Message 'Пароль Windows пользователя user (для автозапуска GeNA2)'
+if (-not $cred) { throw 'Отменено' }
+$password = $cred.GetNetworkCredential().Password
+if (-not $password) { throw 'Пустой пароль' }
+
+function Register-GenaTask($name, $script) {
+    $action = New-ScheduledTaskAction -Execute $pythonw `
+        -Argument $script -WorkingDirectory 'C:\GeNA2'
+    $trigger = New-ScheduledTaskTrigger -AtStartup
+    $settings = New-ScheduledTaskSettingsSet `
+        -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+        -ExecutionTimeLimit ([TimeSpan]::Zero) `
+        -RestartCount 10 -RestartInterval (New-TimeSpan -Minutes 1) `
+        -StartWhenAvailable
+    Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger `
+        -Settings $settings -User $user -Password $password `
+        -RunLevel Highest -Force | Out-Null
+    Start-ScheduledTask -TaskName $name
+}
+
+Register-GenaTask 'GeNA2' 'C:\GeNA2\run_hidden.py'
+Register-GenaTask 'GeNA2Worker' 'C:\GeNA2\run_worker.py'
+# Второй worker обслуживает только очередь сводок (приоритет над парсерами).
+Register-GenaTask 'GeNA2Worker2' 'C:\GeNA2\run_worker.py --priority'
+# Третий worker добавляет мощность парсерам, пока второй занят сводками.
+Register-GenaTask 'GeNA2Worker3' 'C:\GeNA2\run_worker.py --no-scheduler'
+
+$health = $null
+for ($i = 0; $i -lt 30; $i++) {
+    Start-Sleep -Seconds 2
+    try {
+        $health = Invoke-RestMethod 'http://127.0.0.1:5001/health' -TimeoutSec 5
+        if ($health.status -eq 'ok') { break }
+    } catch { }
+}
+
+foreach ($name in 'GeNA2', 'GeNA2Worker') {
+    (Get-ScheduledTask -TaskName $name).Principal |
+        Select-Object @{n='Task';e={$name}}, UserId, LogonType, RunLevel
+}
+if ($health) { $health | ConvertTo-Json -Compress } else { 'HEALTH: no response' }

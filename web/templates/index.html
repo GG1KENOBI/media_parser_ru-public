@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>GeNA — Медиа-мониторинг</title>
+    <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('gena-theme') || 'dark');</script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ═══ ЛЕВАЯ БОКОВАЯ ПАНЕЛЬ ═══ -->
+        <aside class="sidebar sidebar-left">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-newspaper"></i>
+                <span class="logo-text">GeNA</span>
+                <span class="logo-version">2.0</span>
+            </div>
+
+            <!-- Профиль пользователя -->
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name">{{ user.full_name or user.username }}</span>
+                    <span class="user-role">{{ 'Администратор' if user.is_admin else 'Пользователь' }}</span>
+                </div>
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-icon btn-logout" title="Выйти">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/app" class="nav-item active">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Новый интерфейс</span>
+                </a>
+                <a href="#" class="nav-item active" data-view="feed">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Лента новостей</span>
+                </a>
+                <a href="#" class="nav-item" data-view="summary">
+                    <i class="fa-solid fa-file-alt"></i>
+                    <span>Сводка</span>
+                </a>
+                <a href="#" class="nav-item" data-view="reports">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Отчёты</span>
+                </a>
+                <a href="#" class="nav-item" data-view="classify">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Классификация</span>
+                </a>
+                <a href="#" class="nav-item" data-view="llm-pipeline">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>LLM Pipeline</span>
+                </a>
+                <a href="#" class="nav-item" data-view="knowledge">
+                    <i class="fa-solid fa-book"></i>
+                    <span>База знаний</span>
+                </a>
+                <a href="#" class="nav-item" data-view="archive">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Архив отчётов</span>
+                </a>
+                <a href="#" class="nav-item" data-view="settings">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Настройки</span>
+                </a>
+                {% if user.is_admin %}
+                <a href="#" class="nav-item" data-view="admin">
+                    <i class="fa-solid fa-users-gear"></i>
+                    <span>Пользователи</span>
+                </a>
+                {% endif %}
+            </nav>
+
+            <div class="sidebar-section">
+                <h3 class="section-title">Фильтры</h3>
+                <div class="filter-controls">
+                    <select id="filterSelect" class="input-styled">
+                        <option value="">Все источники</option>
+                        {% for name in filters.keys() %}
+                        <option value="{{ name }}">{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="btn btn-sm btn-outline" id="btnCreateFilter" title="Создать фильтр">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline btn-danger" id="btnDeleteFilter" title="Удалить фильтр">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="section-title">Источники</h3>
+                <div class="sources-list" id="sourcesList">
+                    {% for id, name in sources|dictsort %}
+                    <label class="source-checkbox">
+                        <input type="checkbox" value="{{ id }}" class="source-cb" checked>
+                        <span class="source-name">{{ name }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-icon" id="btnToggleTheme" title="Сменить тему">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="btn btn-icon" id="btnHelp" title="Документация">
+                    <i class="fa-solid fa-circle-question"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ═══ ОСНОВНОЙ КОНТЕНТ ═══ -->
+        <main class="main-content">
+            <!-- Шапка с датами и поиском -->
+            <header class="content-header">
+                <div class="header-row">
+                    <div class="date-controls">
+                        <div class="date-group">
+                            <label>С</label>
+                            <input type="datetime-local" id="startDate" class="input-styled">
+                        </div>
+                        <div class="date-group">
+                            <label>По</label>
+                            <input type="datetime-local" id="endDate" class="input-styled">
+                        </div>
+                        <button class="btn btn-primary" id="btnLoadNews">
+                            <i class="fa-solid fa-rotate"></i>
+                            <span>Загрузить</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" class="input-styled search-input"
+                           placeholder="Поиск по заголовку и тексту...">
+                </div>
+                <!-- Информация и действия -->
+                <div class="header-actions">
+                    <span class="news-count" id="newsCount">Новостей: 0</span>
+                    <div class="actions-group">
+                        <button class="btn btn-sm btn-outline" id="btnSelectAll">
+                            <i class="fa-solid fa-check-double"></i> Выбрать все
+                        </button>
+                        <button class="btn btn-sm btn-outline" id="btnDeselectAll">
+                            <i class="fa-regular fa-square"></i> Снять выбор
+                        </button>
+                        <button class="btn btn-sm btn-primary" id="btnAddToSummary">
+                            <i class="fa-solid fa-plus"></i> В сводку
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ═══ ЛЕНТА НОВОСТЕЙ ═══ -->
+            <div class="view-container" id="viewFeed">
+                <div class="news-feed" id="newsFeed">
+                    <!-- Новости загружаются динамически -->
+                    <div class="empty-state">
+                        <i class="fa-solid fa-satellite-dish"></i>
+                        <p>Выберите период и нажмите «Загрузить»</p>
+                    </div>
+                </div>
+                <!-- Прогресс -->
+                <div class="loading-overlay" id="loadingOverlay" style="display:none">
+                    <div class="spinner"></div>
+                    <p>Загрузка новостей…</p>
+                </div>
+            </div>
+
+            <!-- ═══ СВОДКА ═══ -->
+            <div class="view-container" id="viewSummary" style="display:none">
+                <div class="summary-header">
+                    <h2><i class="fa-solid fa-file-alt"></i> Сводка</h2>
+                    <div class="summary-actions">
+                        <select id="reportTypeSelect" class="input-styled">
+                            <option value="Экономика">Экономика</option>
+                            <option value="Обзор СМИ">Обзор СМИ</option>
+                            <option value="ЧП">ЧП</option>
+                        </select>
+                        <button class="btn btn-outline" id="btnClassifySummary">
+                            <i class="fa-solid fa-tags"></i> Классифицировать
+                        </button>
+                        <button class="btn btn-outline" id="btnRemoveFromSummary">
+                            <i class="fa-solid fa-trash"></i> Удалить отмеченные
+                        </button>
+                        <button class="btn btn-primary" id="btnExportDocx">
+                            <i class="fa-solid fa-file-word"></i> Выгрузить в Word
+                        </button>
+                    </div>
+                </div>
+                <div class="summary-count" id="summaryCount">Новостей в сводке: 0</div>
+                <div class="news-feed" id="summaryFeed">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-inbox"></i>
+                        <p>Добавьте новости из ленты</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ ОТЧЁТЫ ═══ -->
+            <div class="view-container" id="viewReports" style="display:none">
+                <div class="reports-header">
+                    <h2><i class="fa-solid fa-folder-open"></i> Отчёты</h2>
+                    <button class="btn btn-primary" id="btnCreateReport">
+                        <i class="fa-solid fa-plus"></i> Создать отчёт
+                    </button>
+                </div>
+                <div class="reports-list" id="reportsList">
+                    {% for name in reports %}
+                    <div class="report-card" data-name="{{ name }}">
+                        <div class="report-info">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span>{{ name }}</span>
+                        </div>
+                        <div class="report-actions">
+                            <button class="btn btn-sm btn-outline btn-load-report">Загрузить</button>
+                            <button class="btn btn-sm btn-outline btn-save-to-report">Сохранить сводку</button>
+                            <button class="btn btn-sm btn-outline btn-danger btn-del-report">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% if not reports %}
+                    <div class="empty-state">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <p>Нет сохранённых отчётов</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- ═══ ПРОГРЕСС-БАР ФОНОВЫХ ЗАДАЧ ═══ -->
+            <div id="globalTaskProgress" class="task-progress-bar" style="display:none;">
+                <div class="task-progress-info">
+                    <span class="task-progress-name" id="taskProgressName">Задача…</span>
+                    <span class="task-progress-pct" id="taskProgressPct">0%</span>
+                </div>
+                <div class="task-progress-track">
+                    <div class="task-progress-fill" id="taskProgressFill" style="width:0%"></div>
+                </div>
+                <span class="task-progress-msg" id="taskProgressMsg"></span>
+            </div>
+
+            <!-- ═══ КЛАССИФИКАЦИЯ ═══ -->
+            <div class="view-container" id="viewClassify" style="display:none">
+                <div class="classify-header">
+                    <h2><i class="fa-solid fa-tags"></i> Двухэтапная классификация</h2>
+                </div>
+                <div class="classify-controls">
+                    <select id="classifyType" class="input-styled">
+                        <option>Экономика</option>
+                        <option>Обзор СМИ</option>
+                        <option>ЧП</option>
+                    </select>
+                    <div class="threshold-control">
+                        <label>Порог ML-модели: <span id="thresholdVal">50</span>%</label>
+                        <input type="range" id="thresholdSlider" min="0" max="100" value="50" class="slider">
+                    </div>
+                    <label class="llm-toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                        <input type="checkbox" id="useLlmCheckbox" style="width:16px;height:16px;">
+                        <span>Использовать LLM-фильтр (2-й этап)</span>
+                    </label>
+                    <button class="btn btn-primary" id="btnRunClassify">
+                        <i class="fa-solid fa-play"></i> Запустить классификацию
+                    </button>
+                </div>
+                <div class="classify-info" style="padding:8px 0;color:var(--text-secondary);font-size:13px;">
+                    <p><strong>Этап 1:</strong> Локальные ML-модели (sklearn) фильтруют новости по теме и порогу уверенности.</p>
+                    <p><strong>Этап 2 (опционально):</strong> Нейросеть (LLM) дополнительно проверяет важность для федеральной повестки.</p>
+                </div>
+                <div class="classify-results" id="classifyResults">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-robot"></i>
+                        <p>Выберите новости и запустите классификацию</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ АРХИВ ОТЧЁТОВ ═══ -->
+            <div class="view-container" id="viewArchive" style="display:none">
+                <div class="archive-header">
+                    <h2><i class="fa-solid fa-clock-rotate-left"></i> Архив сгенерированных отчётов</h2>
+                </div>
+                <div class="archive-table-wrap">
+                    <table class="archive-table" id="archiveTable">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Пользователь</th>
+                                <th>Тип отчёта</th>
+                                <th>Файл</th>
+                                <th>Новостей</th>
+                                <th>Статус</th>
+                                <th>Путь</th>
+                            </tr>
+                        </thead>
+                        <tbody id="archiveBody">
+                            <tr><td colspan="7" class="text-muted" style="text-align:center;padding:40px;">Загрузка…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ═══ АДМИНКА: ПОЛЬЗОВАТЕЛИ ═══ -->
+            <div class="view-container" id="viewAdmin" style="display:none">
+                <div class="admin-header">
+                    <h2><i class="fa-solid fa-users-gear"></i> Управление пользователями</h2>
+                    <button class="btn btn-primary" id="btnAddUser">
+                        <i class="fa-solid fa-user-plus"></i> Добавить
+                    </button>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="archive-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Логин</th>
+                                <th>Полное имя</th>
+                                <th>Роль</th>
+                                <th>Создан</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ═══ LLM PIPELINE ═══ -->
+            <div class="view-container" id="viewLlmPipeline" style="display:none">
+                <div class="pipeline-header">
+                    <h2><i class="fa-solid fa-brain"></i> LLM-классификация (полный pipeline)</h2>
+                </div>
+                <div class="pipeline-controls">
+                    <select id="pipelineType" class="input-styled">
+                        <option>Экономика</option>
+                        <option>Обзор СМИ</option>
+                        <option>ЧП</option>
+                    </select>
+                    <div class="pipeline-info-text" style="color:var(--text-secondary);font-size:13px;flex:1;">
+                        <strong>Pipeline:</strong> ML-фильтр → Группировка → LLM+RAG → Рубрикация
+                    </div>
+                    <button class="btn btn-primary" id="btnRunPipeline">
+                        <i class="fa-solid fa-rocket"></i> Запустить pipeline
+                    </button>
+                </div>
+
+                <!-- Ползунки настройки порогов -->
+                <div class="pipeline-sliders" style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:16px;padding:12px 16px;background:var(--bg-secondary);border-radius:8px;border:1px solid var(--border-color);">
+                    <div class="slider-group" style="flex:1;min-width:180px;">
+                        <label style="font-size:12px;color:var(--text-secondary);display:flex;justify-content:space-between;margin-bottom:4px;">
+                            <span><i class="fa-solid fa-filter"></i> ML-порог</span>
+                            <strong id="mlThresholdVal">75%</strong>
+                        </label>
+                        <input type="range" id="mlThreshold" min="30" max="95" value="75" step="5"
+                               style="width:100%;accent-color:var(--accent);"
+                               oninput="document.getElementById('mlThresholdVal').textContent=this.value+'%'">
+                        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-secondary);margin-top:2px;">
+                            <span>30% больше</span><span>95% строже</span>
+                        </div>
+                    </div>
+                    <div class="slider-group" style="flex:1;min-width:180px;">
+                        <label style="font-size:12px;color:var(--text-secondary);display:flex;justify-content:space-between;margin-bottom:4px;">
+                            <span><i class="fa-solid fa-object-group"></i> Группировка</span>
+                            <strong id="groupThresholdVal">55%</strong>
+                        </label>
+                        <input type="range" id="groupThreshold" min="30" max="85" value="55" step="5"
+                               style="width:100%;accent-color:var(--accent);"
+                               oninput="document.getElementById('groupThresholdVal').textContent=this.value+'%'">
+                        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-secondary);margin-top:2px;">
+                            <span>30% агрессивнее</span><span>85% мягче</span>
+                        </div>
+                    </div>
+                    <div class="slider-group" style="flex:1;min-width:180px;">
+                        <label style="font-size:12px;color:var(--text-secondary);display:flex;justify-content:space-between;margin-bottom:4px;">
+                            <span><i class="fa-solid fa-database"></i> RAG-порог</span>
+                            <strong id="ragThresholdVal">50%</strong>
+                        </label>
+                        <input type="range" id="ragThreshold" min="20" max="85" value="50" step="5"
+                               style="width:100%;accent-color:var(--accent);"
+                               oninput="document.getElementById('ragThresholdVal').textContent=this.value+'%'">
+                        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-secondary);margin-top:2px;">
+                            <span>20% больше совпадений</span><span>85% только точные</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Дополнительные опции -->
+                <div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:16px;padding:10px 16px;background:var(--bg-secondary);border-radius:8px;border:1px solid var(--border-color);">
+                    <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                        <input type="checkbox" id="skipGrouping" style="accent-color:var(--accent);width:16px;height:16px;">
+                        <span><i class="fa-solid fa-ban" style="color:var(--text-secondary);"></i> Не группировать новости</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                        <input type="checkbox" id="cleanText" style="accent-color:var(--accent);width:16px;height:16px;">
+                        <span><i class="fa-solid fa-broom" style="color:var(--text-secondary);"></i> Очистить тексты через LLM</span>
+                    </label>
+                    <div style="flex:1;font-size:11px;color:var(--text-muted);display:flex;align-items:center;">
+                        <i class="fa-solid fa-circle-info" style="margin-right:4px;"></i>
+                        Очистка убирает упоминания источников, рекламу и мусорный текст из новостей
+                    </div>
+                </div>
+
+                <!-- Авто-режим -->
+                <details style="margin-bottom:16px;background:var(--bg-secondary);border-radius:8px;border:1px solid var(--border-color);padding:0;">
+                    <summary style="padding:10px 16px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text-primary);">
+                        <i class="fa-solid fa-clock"></i> Авто-режим (сводки по расписанию)
+                    </summary>
+                    <div style="padding:12px 16px;border-top:1px solid var(--border-color);">
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px;">
+                            <div>
+                                <label style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:2px;">Тип сводки</label>
+                                <select id="autoReportType" class="input-styled" style="width:160px;">
+                                    <option>Экономика</option>
+                                    <option>Обзор СМИ</option>
+                                    <option>ЧП</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:2px;">Время (ЧЧ:ММ)</label>
+                                <input type="time" id="autoTime" class="input-styled" value="09:00" style="width:120px;">
+                            </div>
+                            <div>
+                                <label style="font-size:11px;color:var(--text-secondary);display:block;margin-bottom:2px;">Период (часов назад)</label>
+                                <input type="number" id="autoHoursBack" class="input-styled" value="6" min="1" max="48" style="width:80px;">
+                            </div>
+                            <button class="btn btn-primary btn-sm" id="btnAddSchedule">
+                                <i class="fa-solid fa-plus"></i> Добавить
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="btnRunNow" title="Запустить сейчас с текущими настройками">
+                                <i class="fa-solid fa-play"></i> Запустить сейчас
+                            </button>
+                        </div>
+                        <div id="scheduleList" style="font-size:12px;"></div>
+                    </div>
+                </details>
+
+                <!-- Pipeline прогресс -->
+                <div class="pipeline-progress" id="pipelineProgress" style="display:none;">
+                    <div class="pipeline-steps">
+                        <div class="pipeline-step" id="pipelineStep1">
+                            <div class="step-icon"><i class="fa-solid fa-filter"></i></div>
+                            <div class="step-info">
+                                <div class="step-title">Этап 1: ML-фильтр</div>
+                                <div class="step-status" id="pipelineStep1Status">Ожидание…</div>
+                            </div>
+                            <div class="step-progress">
+                                <div class="step-progress-fill" id="pipelineStep1Fill" style="width:0%"></div>
+                            </div>
+                        </div>
+                        <div class="pipeline-step" id="pipelineStep2">
+                            <div class="step-icon"><i class="fa-solid fa-object-group"></i></div>
+                            <div class="step-info">
+                                <div class="step-title">Этап 2: Группировка похожих</div>
+                                <div class="step-status" id="pipelineStep2Status">Ожидание…</div>
+                            </div>
+                            <div class="step-progress">
+                                <div class="step-progress-fill" id="pipelineStep2Fill" style="width:0%"></div>
+                            </div>
+                        </div>
+                        <div class="pipeline-step" id="pipelineStep3">
+                            <div class="step-icon"><i class="fa-solid fa-brain"></i></div>
+                            <div class="step-info">
+                                <div class="step-title">Этап 3: LLM + RAG (qwen3.5:35b)</div>
+                                <div class="step-status" id="pipelineStep3Status">Ожидание…</div>
+                            </div>
+                            <div class="step-progress">
+                                <div class="step-progress-fill" id="pipelineStep3Fill" style="width:0%"></div>
+                            </div>
+                        </div>
+                        <div class="pipeline-step" id="pipelineStep4">
+                            <div class="step-icon"><i class="fa-solid fa-tags"></i></div>
+                            <div class="step-info">
+                                <div class="step-title">Этап 4: Рубрикация</div>
+                                <div class="step-status" id="pipelineStep4Status">Ожидание…</div>
+                            </div>
+                            <div class="step-progress">
+                                <div class="step-progress-fill" id="pipelineStep4Fill" style="width:0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pipeline-overall">
+                        <span class="pipeline-overall-label">Общий прогресс</span>
+                        <span class="pipeline-overall-pct" id="pipelineOverallPct">0%</span>
+                        <div class="pipeline-overall-track">
+                            <div class="pipeline-overall-fill" id="pipelineOverallFill" style="width:0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pipeline результаты -->
+                <div class="pipeline-results" id="pipelineResults">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <p>Загрузите новости и запустите полный pipeline классификации</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ БАЗА ЗНАНИЙ ═══ -->
+            <div class="view-container" id="viewKnowledge" style="display:none">
+                <div class="pipeline-header">
+                    <h2><i class="fa-solid fa-book"></i> База знаний (few-shot примеры)</h2>
+                </div>
+                <div class="knowledge-controls" style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
+                    <select id="knowledgeTypeFilter" class="input-styled" style="width:180px;">
+                        <option value="">Все типы</option>
+                        <option value="Экономика">Экономика</option>
+                        <option value="Обзор СМИ">Обзор СМИ</option>
+                        <option value="ЧП">ЧП</option>
+                    </select>
+                    <select id="knowledgeDecisionFilter" class="input-styled" style="width:140px;">
+                        <option value="">Все решения</option>
+                        <option value="ДА">ДА (важные)</option>
+                        <option value="НЕТ">НЕТ (неважные)</option>
+                    </select>
+                    <button class="btn btn-outline btn-sm" id="btnRefreshKnowledge">
+                        <i class="fa-solid fa-sync"></i> Обновить
+                    </button>
+                    <div class="knowledge-stats" id="knowledgeStats" style="margin-left:auto;font-size:13px;color:var(--text-secondary);"></div>
+                </div>
+                <div class="knowledge-list" id="knowledgeList">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-brain"></i>
+                        <p>База знаний пуста. Примеры появятся после работы аналитика с pipeline.</p>
+                    </div>
+                </div>
+
+                <!-- RAG: индексация отчётов -->
+                <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border-color);">
+                    <h3 style="font-size:15px;font-weight:600;margin-bottom:12px;">
+                        <i class="fa-solid fa-database" style="color:var(--accent);margin-right:6px;"></i>
+                        RAG-индекс прошлых сводок
+                    </h3>
+                    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <button class="btn btn-outline btn-sm" id="btnRagScan">
+                            <i class="fa-solid fa-magnifying-glass"></i> Сканировать DOCX-отчёты
+                        </button>
+                        <button class="btn btn-outline btn-sm" id="btnRagReindex">
+                            <i class="fa-solid fa-vector-square"></i> Перегенерировать эмбеддинги
+                        </button>
+                        <button class="btn btn-outline btn-sm" id="btnRagStats">
+                            <i class="fa-solid fa-chart-pie"></i> Статистика
+                        </button>
+                        <span id="ragStatsInfo" style="font-size:12px;color:var(--text-secondary);"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ ДОКУМЕНТАЦИЯ ═══ -->
+            <div class="view-container" id="viewHelp" style="display:none">
+                <div class="help-tabs">
+                    <button class="help-tab active" data-doc="user">
+                        <i class="fa-solid fa-book-open"></i> Руководство пользователя
+                    </button>
+                    <button class="help-tab" data-doc="tech">
+                        <i class="fa-solid fa-microchip"></i> Техническая документация
+                    </button>
+                </div>
+                <div class="help-content" id="helpContent">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <p>Загрузка документации…</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ НАСТРОЙКИ ═══ -->
+            <div class="view-container" id="viewSettings" style="display:none">
+                <h2><i class="fa-solid fa-sliders"></i> Настройки классификации</h2>
+
+                <!-- Секция 1: ML-пороги по типам отчётов -->
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <h3><i class="fa-solid fa-filter"></i> ML-пороги по типам отчётов</h3>
+                        <button class="btn btn-outline btn-sm" id="btnResetThresholds" title="Сбросить к дефолту">
+                            <i class="fa-solid fa-rotate-left"></i> Сброс
+                        </button>
+                    </div>
+                    <p class="settings-hint">Понизьте порог, чтобы пропускать больше новостей; повысьте — для строгой фильтрации.</p>
+                    <div class="settings-thresholds" id="settingsThresholds">
+                        <div class="threshold-row">
+                            <label>Экономика</label>
+                            <input type="range" id="thEconomy" min="5" max="95" value="75" step="5"
+                                   oninput="document.getElementById('thEconomyVal').textContent=this.value+'%'">
+                            <strong id="thEconomyVal">75%</strong>
+                        </div>
+                        <div class="threshold-row">
+                            <label>Обзор СМИ</label>
+                            <input type="range" id="thSmi" min="5" max="95" value="75" step="5"
+                                   oninput="document.getElementById('thSmiVal').textContent=this.value+'%'">
+                            <strong id="thSmiVal">75%</strong>
+                        </div>
+                        <div class="threshold-row">
+                            <label>ЧП</label>
+                            <input type="range" id="thChp" min="5" max="95" value="75" step="5"
+                                   oninput="document.getElementById('thChpVal').textContent=this.value+'%'">
+                            <strong id="thChpVal">75%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Секция 2: Таймауты LLM -->
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <h3><i class="fa-solid fa-clock"></i> Таймауты LLM (секунды)</h3>
+                        <button class="btn btn-outline btn-sm" id="btnResetTimeouts" title="Сбросить к дефолту">
+                            <i class="fa-solid fa-rotate-left"></i> Сброс
+                        </button>
+                    </div>
+                    <p class="settings-hint">Увеличьте таймауты, если LLM не успевает обработать запрос.</p>
+                    <div class="settings-timeouts" id="settingsTimeouts">
+                        <div class="timeout-row">
+                            <label>Классификация (одобрение/отклонение)</label>
+                            <input type="number" id="toClassify" min="30" max="3600" value="600" step="30" class="input-styled input-sm">
+                            <span class="timeout-hint">сек</span>
+                        </div>
+                        <div class="timeout-row">
+                            <label>Дедупликация заголовков</label>
+                            <input type="number" id="toDedup" min="30" max="3600" value="120" step="30" class="input-styled input-sm">
+                            <span class="timeout-hint">сек</span>
+                        </div>
+                        <div class="timeout-row">
+                            <label>Экспертное резюме</label>
+                            <input type="number" id="toSummary" min="30" max="3600" value="300" step="30" class="input-styled input-sm">
+                            <span class="timeout-hint">сек</span>
+                        </div>
+                        <div class="timeout-row">
+                            <label>Очистка текстов</label>
+                            <input type="number" id="toClean" min="30" max="3600" value="180" step="30" class="input-styled input-sm">
+                            <span class="timeout-hint">сек</span>
+                        </div>
+                        <div class="timeout-row">
+                            <label>Эмбеддинги (RAG)</label>
+                            <input type="number" id="toEmbed" min="30" max="3600" value="120" step="30" class="input-styled input-sm">
+                            <span class="timeout-hint">сек</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Секция 3: Редактирование промптов -->
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <h3><i class="fa-solid fa-pen-to-square"></i> Промпты LLM-классификатора</h3>
+                        <button class="btn btn-outline btn-sm" id="btnResetPrompts" title="Сбросить к дефолту">
+                            <i class="fa-solid fa-rotate-left"></i> Сброс
+                        </button>
+                    </div>
+                    <p class="settings-hint">Отредактируйте системный промпт для каждого типа сводки. Пустое поле = дефолтный промпт.</p>
+                    <div class="settings-prompts">
+                        <div class="prompt-group">
+                            <div class="prompt-header">
+                                <label>Экономика</label>
+                                <button class="btn btn-outline btn-xs" onclick="loadDefaultPrompt('Экономика')">
+                                    <i class="fa-solid fa-arrow-rotate-left"></i> Дефолт
+                                </button>
+                            </div>
+                            <textarea id="promptEconomy" class="input-styled prompt-textarea" rows="8"
+                                      placeholder="Оставьте пустым для использования дефолтного промпта…"></textarea>
+                        </div>
+                        <div class="prompt-group">
+                            <div class="prompt-header">
+                                <label>Обзор СМИ</label>
+                                <button class="btn btn-outline btn-xs" onclick="loadDefaultPrompt('Обзор СМИ')">
+                                    <i class="fa-solid fa-arrow-rotate-left"></i> Дефолт
+                                </button>
+                            </div>
+                            <textarea id="promptSmi" class="input-styled prompt-textarea" rows="8"
+                                      placeholder="Оставьте пустым для использования дефолтного промпта…"></textarea>
+                        </div>
+                        <div class="prompt-group">
+                            <div class="prompt-header">
+                                <label>ЧП</label>
+                                <button class="btn btn-outline btn-xs" onclick="loadDefaultPrompt('ЧП')">
+                                    <i class="fa-solid fa-arrow-rotate-left"></i> Дефолт
+                                </button>
+                            </div>
+                            <textarea id="promptChp" class="input-styled prompt-textarea" rows="8"
+                                      placeholder="Оставьте пустым для использования дефолтного промпта…"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопка сохранения -->
+                <div class="settings-actions">
+                    <button class="btn btn-primary" id="btnSaveSettings">
+                        <i class="fa-solid fa-floppy-disk"></i> Сохранить все настройки
+                    </button>
+                    <button class="btn btn-outline" id="btnResetAll">
+                        <i class="fa-solid fa-trash-can"></i> Сбросить всё к дефолту
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- ═══ ПРАВАЯ ПАНЕЛЬ (тренды / инфо) ═══ -->
+        <aside class="sidebar sidebar-right">
+            <div class="sidebar-section">
+                <h3 class="section-title">Статистика</h3>
+                <div class="stats-card">
+                    <div class="stat-item">
+                        <span class="stat-value" id="statTotal">0</span>
+                        <span class="stat-label">Загружено</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="statSummary">0</span>
+                        <span class="stat-label">В сводке</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="statReports">{{ reports|length }}</span>
+                        <span class="stat-label">Отчётов</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="section-title">Топ-источники</h3>
+                <div class="top-sources" id="topSources">
+                    <p class="text-muted">Загрузите новости</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="section-title">Горячие клавиши</h3>
+                <div class="shortcuts-list">
+                    <div class="shortcut"><kbd>F5</kbd> <span>Загрузить</span></div>
+                    <div class="shortcut"><kbd>F4</kbd> <span>Классифицировать</span></div>
+                    <div class="shortcut"><kbd>Ctrl+A</kbd> <span>Выбрать все</span></div>
+                    <div class="shortcut"><kbd>/</kbd> <span>Поиск</span></div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ═══ МОДАЛЬНОЕ ОКНО: Полный текст новости ═══ -->
+    <div class="modal-overlay" id="modalOverlay" style="display:none">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Заголовок</h3>
+                <button class="btn btn-icon modal-close" id="modalClose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-meta">
+                <span id="modalSource" class="badge"></span>
+                <span id="modalDate" class="text-muted"></span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <p>Текст новости…</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ МОДАЛЬНОЕ ОКНО: Создание фильтра ═══ -->
+    <div class="modal-overlay" id="filterModalOverlay" style="display:none">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3>Создать фильтр</h3>
+                <button class="btn btn-icon modal-close" id="filterModalClose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="filterName" class="input-styled" placeholder="Название фильтра">
+                <div class="filter-sources-select" id="filterSourcesSelect">
+                    {% for id, name in sources|dictsort %}
+                    <label class="source-checkbox">
+                        <input type="checkbox" value="{{ id }}" class="filter-source-cb">
+                        <span class="source-name">{{ name }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+                <button class="btn btn-primary btn-block" id="btnSaveFilter">Сохранить фильтр</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Передаём информацию о текущем пользователе в JS
+        window.GENA_USER = {
+            id: {{ user.id }},
+            username: "{{ user.username }}",
+            fullName: "{{ user.full_name }}",
+            isAdmin: {{ 'true' if user.is_admin else 'false' }}
+        };
+    </script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+digraph DataFlow {
+    rankdir=TB;
+    fontname="Inter, Helvetica, Arial, sans-serif";
+    node [fontname="Inter, Helvetica, Arial, sans-serif", fontsize=11, style=filled, shape=box, fillcolor="#1e293b", fontcolor="white", color="#334155", penwidth=1.5];
+    edge [fontname="Inter, Helvetica, Arial, sans-serif", fontsize=9, color="#64748b", fontcolor="#0f172a"];
+    bgcolor="white";
+    label="GeNA 2.0 — Потоки данных";
+    labelloc=t;
+    fontsize=14;
+    fontcolor="#0f172a";
+
+    // ─── Источники
+    subgraph cluster_sources {
+        label="Источники новостей";
+        style=filled; fillcolor="#ecfeff"; color="#67e8f9"; fontcolor="#155e75";
+        rank=same;
+
+        rss [label="RSS-ленты\n(ТАСС, РИА,\nLenta, …)", fillcolor="#0891b2"];
+        web [label="Web Scraping\n(Selenium /\nrequests)", fillcolor="#0e7490"];
+    }
+
+    // ─── Сбор
+    subgraph cluster_collect {
+        label="Сбор данных";
+        style=filled; fillcolor="#f0fdf4"; color="#86efac"; fontcolor="#166534";
+
+        parsers [label="40+ парсеров\n(ParserbI/\nparserbl_1|2|3)", fillcolor="#16a34a"];
+        json [label="JSON файлы\n(data_*.json)", shape=note, fillcolor="#22c55e"];
+        gena_loader [label="gena_db.py\n(загрузчик)", fillcolor="#15803d"];
+    }
+
+    // ─── Хранение
+    subgraph cluster_storage {
+        label="Хранение";
+        style=filled; fillcolor="#fef2f2"; color="#fca5a5"; fontcolor="#991b1b";
+
+        pg [label="PostgreSQL\nGENA_DB\ntable: texts\n(id, caption, text,\nsource, pubDate,\nloadDate, url)", shape=cylinder, fillcolor="#dc2626"];
+        sqlite [label="SQLite\ngena.db\n(users, archive,\nfewshot, rag_index)", shape=cylinder, fillcolor="#b91c1c"];
+    }
+
+    // ─── Обработка
+    subgraph cluster_processing {
+        label="Обработка (Flask backend)";
+        style=filled; fillcolor="#fefce8"; color="#fde047"; fontcolor="#854d0e";
+
+        api [label="/api/news\n(фильтрация,\nпоиск, пагинация)", fillcolor="#ca8a04"];
+        pipeline [label="/api/pipeline\n4-этапный\nклассификатор", fillcolor="#a16207"];
+        export [label="/api/export\nDOCX генерация", fillcolor="#92400e"];
+    }
+
+    // ─── Внешние
+    subgraph cluster_external {
+        label="Внешние сервисы";
+        style=filled; fillcolor="#f5f3ff"; color="#c4b5fd"; fontcolor="#5b21b6";
+
+        ollama_llm [label="Ollama LLM\nqwen3.5:35b\n(/api/chat)", fillcolor="#7c3aed"];
+        ollama_emb [label="Ollama Embed\nnomic-embed-text\n(/api/embed)", fillcolor="#6d28d9"];
+    }
+
+    // ─── Выход
+    subgraph cluster_output {
+        label="Результат";
+        style=filled; fillcolor="#fff7ed"; color="#fdba74"; fontcolor="#9a3412";
+
+        docx [label="DOCX отчёт\n(форматированный,\nc оглавлением)", shape=note, fillcolor="#ea580c"];
+        smb [label="Сетевой диск\n\\\\192.168.10.252\\...\n!СВОДКИ\\CC\\{дата}\\", shape=folder, fillcolor="#c2410c"];
+        ui [label="Веб-интерфейс\n(SPA, рубрицированный\nпросмотр)", fillcolor="#9a3412"];
+    }
+
+    // ─── Связи
+    rss -> parsers;
+    web -> parsers;
+    parsers -> json;
+    json -> gena_loader;
+    gena_loader -> pg;
+
+    pg -> api [label="SELECT"];
+    api -> pipeline;
+    pipeline -> ollama_llm [label="доклассификация"];
+    pipeline -> ollama_emb [label="RAG эмбеддинги"];
+    pipeline -> sqlite [label="FewShot +\nRAG Index"];
+    pipeline -> export;
+
+    export -> docx;
+    docx -> smb [label="SMB copy"];
+    pipeline -> ui [label="JSON результат"];
+    api -> ui [label="новости"];
+}

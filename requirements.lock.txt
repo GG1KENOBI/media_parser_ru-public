@@ -1,0 +1,26 @@
+# Зафиксированные версии прямых зависимостей (локальная сборка 13.11.2026).
+# Транзитивные зависимости разрешаются pip. Для production можно заменить
+# на полный `pip freeze` с сервера 125.
+Flask==3.1.2
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+Flask-WTF==1.2.2
+python-dotenv==1.2.2
+psycopg2-binary==2.9.11
+SQLAlchemy==2.0.40
+python-docx==1.1.2
+scikit-learn==1.5.1
+requests==2.34.2
+waitress==3.0.2
+redis==5.3.1
+rq==2.12.0
+chromadb==1.4.0
+Markdown==3.11.3
+beautifulsoup4==4.12.3
+fake-useragent==2.0.3
+pytz==2024.1
+lxml==5.2.2
+scrapy==2.11.2
+selenium==4.27.1
+webdriver-manager==4.0.2
+pgdumplib==4.0.0

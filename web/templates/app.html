@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>GeNA — Медиа-мониторинг</title>
+    <script>
+      (function () {
+        var theme = 'dark';
+        try { theme = localStorage.getItem('gena-theme') || 'dark'; } catch (e) {}
+        document.documentElement.className = theme === 'light' ? 'light' : 'dark';
+      })();
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dist/assets/app.css') }}?v={{ css_v }}">
+</head>
+<body>
+    <div id="root"></div>
+    <!-- Без ?v= в URL: динамические чанки импортируют ./app.js, и другой query
+         создаёт вторую копию модуля (и React). -->
+    <script type="module" src="{{ url_for('static', filename='dist/assets/app.js') }}"></script>
+</body>
+</html>

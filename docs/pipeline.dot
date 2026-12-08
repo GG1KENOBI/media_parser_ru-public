@@ -1,0 +1,71 @@
+digraph Pipeline {
+    rankdir=LR;
+    fontname="Inter, Helvetica, Arial, sans-serif";
+    node [fontname="Inter, Helvetica, Arial, sans-serif", fontsize=11, style=filled, shape=box, fillcolor="#1e293b", fontcolor="white", color="#334155", penwidth=1.5];
+    edge [fontname="Inter, Helvetica, Arial, sans-serif", fontsize=9, color="#64748b", fontcolor="#0f172a"];
+    bgcolor="white";
+    label="GeNA 2.0 — 4-этапный Pipeline классификации";
+    labelloc=t;
+    fontsize=14;
+    fontcolor="#0f172a";
+
+    // ─── Вход
+    input [label="Загрузка новостей\nиз PostgreSQL\n(72 источника)", shape=parallelogram, fillcolor="#3b82f6"];
+
+    // ─── Этап 1
+    subgraph cluster_stage1 {
+        label="Этап 1: ML-фильтр\n(0% → 20%)";
+        style=filled; fillcolor="#ecfdf5"; color="#86efac"; fontcolor="#166534";
+
+        ml [label="scikit-learn\nбинарная классификация\n(pickle модели)", fillcolor="#16a34a"];
+        ml_threshold [label="Порог\n(ползунок 30-95%\nпо умол. 75%)", shape=diamond, fillcolor="#22c55e"];
+        ml_result [label="Прошедшие\nфильтр", shape=parallelogram, fillcolor="#15803d"];
+    }
+
+    // ─── Этап 2
+    subgraph cluster_stage2 {
+        label="Этап 2: Группировка\n(20% → 35%)";
+        style=filled; fillcolor="#fefce8"; color="#fde047"; fontcolor="#854d0e";
+
+        group [label="SequenceMatcher\nгруппировка похожих\nзаголовков", fillcolor="#ca8a04"];
+        group_threshold [label="Порог\n(ползунок 30-85%\nпо умол. 55%)", shape=diamond, fillcolor="#eab308"];
+        group_result [label="Уникальные\nсобытия\n+ mention_count\n+ mention_sources", shape=parallelogram, fillcolor="#a16207"];
+    }
+
+    // ─── Этап 3
+    subgraph cluster_stage3 {
+        label="Этап 3: LLM + RAG\n(35% → 80%)";
+        style=filled; fillcolor="#f5f3ff"; color="#c4b5fd"; fontcolor="#5b21b6";
+
+        rag [label="RAG поиск\n(Ollama embeddings\ncosine similarity)", fillcolor="#7c3aed"];
+        rag_threshold [label="Порог RAG\n(ползунок 20-85%\nпо умол. 50%)", shape=diamond, fillcolor="#8b5cf6"];
+        fewshot [label="База знаний\n(FewShot примеры\nиз SQLite)", fillcolor="#6d28d9"];
+        llm [label="Ollama\nqwen3.5:35b\n• JSON ответ\n• ДА/НЕТ + reasoning", fillcolor="#5b21b6"];
+        llm_result [label="Одобренные\nновости", shape=parallelogram, fillcolor="#4c1d95"];
+    }
+
+    // ─── Этап 4
+    subgraph cluster_stage4 {
+        label="Этап 4: Рубрикация\n(80% → 100%)";
+        style=filled; fillcolor="#fef2f2"; color="#fca5a5"; fontcolor="#991b1b";
+
+        rubrics [label="scikit-learn\nмульти-рубрика\n(Экономика: 4 рубрики\nСМИ: 30+\nЧП: 20+)", fillcolor="#dc2626"];
+        rubric_result [label="Финальный\nрезультат\n{рубрика: [новости]}", shape=parallelogram, fillcolor="#b91c1c"];
+    }
+
+    // ─── Связи
+    input -> ml;
+    ml -> ml_threshold -> ml_result;
+
+    ml_result -> group;
+    group -> group_threshold -> group_result;
+
+    group_result -> rag;
+    group_result -> llm;
+    rag -> rag_threshold -> llm;
+    fewshot -> llm;
+    llm -> llm_result;
+
+    llm_result -> rubrics;
+    rubrics -> rubric_result;
+}

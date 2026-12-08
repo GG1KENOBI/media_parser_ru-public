@@ -1,0 +1,17 @@
+{
+  "name": "media_parser_ru-main",
+  "version": "1.0.0",
+  "description": "Веб-АРМ для сбора, классификации и подготовки информационных сводок. Новый интерфейс — React + Tailwind, бэкенд — Flask, данные — PostgreSQL (новости) и SQLite (пользователи, архив, расписания, Telegram-каталог).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

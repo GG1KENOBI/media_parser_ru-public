@@ -1,0 +1,122 @@
+digraph GeNA_Architecture {
+    rankdir=TB;
+    fontname="Inter, Helvetica, Arial, sans-serif";
+    node [fontname="Inter, Helvetica, Arial, sans-serif", fontsize=11, style=filled, shape=box, fillcolor="#1e293b", fontcolor="white", color="#334155", penwidth=1.5];
+    edge [fontname="Inter, Helvetica, Arial, sans-serif", fontsize=9, color="#64748b", fontcolor="#94a3b8"];
+    bgcolor="white";
+    label="GeNA 2.0 — Архитектура системы";
+    labelloc=t;
+    fontsize=16;
+    fontcolor="#0f172a";
+
+    // ─── Пользователь
+    subgraph cluster_user {
+        label="Пользователь";
+        style=filled;
+        fillcolor="#f1f5f9";
+        color="#cbd5e1";
+        fontcolor="#475569";
+
+        browser [label="Браузер\n(SPA)", shape=component, fillcolor="#3b82f6", fontcolor="white"];
+    }
+
+    // ─── Веб-сервер
+    subgraph cluster_web {
+        label="Flask Backend (web/)";
+        style=filled;
+        fillcolor="#f0fdf4";
+        color="#86efac";
+        fontcolor="#166534";
+
+        app [label="app.py\n(25+ API endpoints)", fillcolor="#16a34a"];
+        auth [label="auth.py\nFlask-Login", fillcolor="#15803d"];
+        tasks [label="tasks.py\nTaskManager\n(threading + SSE)", fillcolor="#166534"];
+    }
+
+    // ─── Сервисы
+    subgraph cluster_services {
+        label="Сервисы (web/services/)";
+        style=filled;
+        fillcolor="#fefce8";
+        color="#fde047";
+        fontcolor="#854d0e";
+
+        classifier [label="classifier.py\n• classify_news_stage1\n• group_similar_news\n• classify_with_ollama\n• run_full_pipeline", fillcolor="#ca8a04", fontcolor="white"];
+        report [label="report_builder.py\nDOCX генерация\n(TOC, стили, нумерация)", fillcolor="#a16207", fontcolor="white"];
+        rag [label="rag.py\nRAG-сервис\n• Ollama embeddings\n• cosine similarity\n• DOCX индексация", fillcolor="#92400e", fontcolor="white"];
+        network [label="network_share.py\nСохранение на\nсетевой диск", fillcolor="#78350f", fontcolor="white"];
+    }
+
+    // ─── Базы данных
+    subgraph cluster_db {
+        label="Базы данных";
+        style=filled;
+        fillcolor="#fef2f2";
+        color="#fca5a5";
+        fontcolor="#991b1b";
+
+        postgres [label="PostgreSQL\n(GENA_DB)\n72 источника новостей", shape=cylinder, fillcolor="#dc2626", fontcolor="white"];
+        sqlite [label="SQLite\n(gena.db)\nUser, Archive,\nFewShot, RAG Index", shape=cylinder, fillcolor="#b91c1c", fontcolor="white"];
+    }
+
+    // ─── Внешние сервисы
+    subgraph cluster_external {
+        label="Внешние сервисы";
+        style=filled;
+        fillcolor="#f5f3ff";
+        color="#c4b5fd";
+        fontcolor="#5b21b6";
+
+        ollama [label="Ollama\n192.168.10.113:11434\n• LLM: qwen3.5:35b\n• Embed: nomic-embed-text", shape=component, fillcolor="#7c3aed", fontcolor="white"];
+        smb [label="SMB Share\n\\\\192.168.10.252\nPublic\\!СВОДКИ\\CC", shape=folder, fillcolor="#6d28d9", fontcolor="white"];
+    }
+
+    // ─── Парсеры
+    subgraph cluster_parsers {
+        label="Парсеры (ParserbI/)";
+        style=filled;
+        fillcolor="#ecfeff";
+        color="#67e8f9";
+        fontcolor="#155e75";
+
+        parsers [label="40+ парсеров\n(RSS / Web Scraping)\n1TV, ТАСС, РИА, Lenta,\nRBK, Известия, …", fillcolor="#0891b2", fontcolor="white"];
+        gena_db [label="gena_db.py\n(загрузка в БД)", fillcolor="#0e7490", fontcolor="white"];
+    }
+
+    // ─── ML модели
+    subgraph cluster_ml {
+        label="ML модели (pickle)";
+        style=filled;
+        fillcolor="#fff7ed";
+        color="#fdba74";
+        fontcolor="#9a3412";
+
+        models [label="scikit-learn\n• models/ (бинарная)\n• models_clf2/ (рубрики)\n• modelsCHP/, modelsSMI/", shape=box3d, fillcolor="#ea580c", fontcolor="white"];
+    }
+
+    // ─── Связи
+    browser -> app [label="HTTP/SSE"];
+    app -> auth [label="аутентификация"];
+    app -> tasks [label="фоновые\nзадачи"];
+    app -> classifier [label="классификация"];
+    app -> report [label="экспорт"];
+    app -> rag [label="RAG поиск"];
+    app -> postgres [label="SELECT новости"];
+    app -> sqlite [label="ORM"];
+
+    classifier -> models [label="predict_proba"];
+    classifier -> ollama [label="LLM /api/chat"];
+    classifier -> rag [label="find_similar"];
+
+    rag -> ollama [label="/api/embed"];
+    rag -> sqlite [label="ReportNewsIndex"];
+    rag -> smb [label="сканирование\nDOCX"];
+
+    report -> network [label="сохранение"];
+    network -> smb [label="SMB copy"];
+
+    parsers -> gena_db [label="JSON"];
+    gena_db -> postgres [label="INSERT"];
+
+    tasks -> app [label="SSE прогресс", style=dashed];
+}

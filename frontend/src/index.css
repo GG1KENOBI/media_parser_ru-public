@@ -1,0 +1,115 @@
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/geist';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .light {
+    --background: 0.99 0.001 250;
+    --foreground: 0.2 0.01 260;
+    --card: 1 0 0;
+    --card-foreground: 0.2 0.01 260;
+    --popover: 1 0 0;
+    --popover-foreground: 0.2 0.01 260;
+    --primary: 0.55 0.16 275;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.96 0.004 260;
+    --secondary-foreground: 0.25 0.01 260;
+    --muted: 0.965 0.003 260;
+    --muted-foreground: 0.52 0.012 260;
+    --accent: 0.95 0.005 260;
+    --accent-foreground: 0.2 0.01 260;
+    --destructive: 0.58 0.21 25;
+    --destructive-foreground: 0.99 0 0;
+    --border: 0.9 0.004 260;
+    --input: 0.9 0.004 260;
+    --ring: 0.55 0.16 275;
+    --radius: 0.5rem;
+
+    --sidebar: 0.975 0.002 260;
+    --sidebar-foreground: 0.22 0.01 260;
+    --sidebar-primary: 0.55 0.16 275;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.945 0.004 260;
+    --sidebar-accent-foreground: 0.2 0.01 260;
+    --sidebar-border: 0.9 0.004 260;
+    --sidebar-ring: 0.55 0.16 275;
+  }
+
+  .dark {
+    --background: 0.145 0.004 260;
+    --foreground: 0.975 0.002 250;
+    --card: 0.176 0.004 260;
+    --card-foreground: 0.975 0.002 250;
+    --popover: 0.19 0.004 260;
+    --popover-foreground: 0.975 0.002 250;
+    --primary: 0.55 0.16 275;
+    --primary-foreground: 0.98 0.002 250;
+    --secondary: 0.24 0.005 260;
+    --secondary-foreground: 0.95 0.002 250;
+    --muted: 0.22 0.004 260;
+    --muted-foreground: 0.66 0.008 260;
+    --accent: 0.24 0.006 260;
+    --accent-foreground: 0.975 0.002 250;
+    --destructive: 0.62 0.2 25;
+    --destructive-foreground: 0.98 0.002 250;
+    --border: 0.28 0.006 260;
+    --input: 0.3 0.006 260;
+    --ring: 0.55 0.16 275;
+
+    --sidebar: 0.155 0.004 260;
+    --sidebar-foreground: 0.95 0.002 250;
+    --sidebar-primary: 0.55 0.16 275;
+    --sidebar-primary-foreground: 0.98 0.002 250;
+    --sidebar-accent: 0.22 0.005 260;
+    --sidebar-accent-foreground: 0.975 0.002 250;
+    --sidebar-border: 0.26 0.005 260;
+    --sidebar-ring: 0.55 0.16 275;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Geist Variable', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    font-size: 14px;
+  }
+
+  ::selection {
+    @apply bg-primary/30;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: rgb(0 0 0 / 0.15);
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.1);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(0 0 0 / 0.25);
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+}

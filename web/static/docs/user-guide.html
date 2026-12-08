@@ -1,0 +1,2008 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Медиа-мониторинг и подготовка информационных сводок">
+      
+      
+      
+      
+        <link rel="prev" href="status.html">
+      
+      
+        <link rel="next" href="technical.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Руководство пользователя - GeNA 2.0</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="styles.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gena-20" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="index.html" title="GeNA 2.0" class="md-header__button md-logo" aria-label="GeNA 2.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            GeNA 2.0
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Руководство пользователя
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="GeNA 2.0" class="md-nav__button md-logo" aria-label="GeNA 2.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    GeNA 2.0
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="status.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Состояние и план
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Руководство пользователя
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="user-guide.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Руководство пользователя
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Содержание
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Вход в систему
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Интерфейс — общий обзор
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Интерфейс — общий обзор">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Левая панель
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Правая панель
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обзор
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Лента новостей
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Лента новостей">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Загрузка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поиск
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Выбор новостей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Добавление в сводку
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Просмотр полного текста
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Сводка
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Сводка">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Возможности
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Тип отчёта
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-llm-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. LLM Pipeline — автоматическая классификация
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. LLM Pipeline — автоматическая классификация">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как использовать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Этапы pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Прогресс
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результаты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обратная связь (обучение системы)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Действия с результатами
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Классификация (ручная)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Отчёты
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. База знаний
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. База знаний">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Просмотр
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Редактирование решения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG-индекс прошлых сводок
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Архив отчётов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Управление пользователями (Администратор)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Горячие клавиши
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Тема оформления
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Типичные сценарии работы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Типичные сценарии работы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сценарий 1: Быстрая сводка с LLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сценарий 2: Ручной отбор
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сценарий 3: Обучение системы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сценарий 4: Настройка фильтров источников
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Советы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="technical.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Техническая документация
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="telegram.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telegram-каталог
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="parsers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Парсеры и посты TG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="delivery.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Доставка сводок
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архитектура
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deployment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Развёртывание
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="native-windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Нативный запуск Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Резервное копирование
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Содержание
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Вход в систему
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Интерфейс — общий обзор
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Интерфейс — общий обзор">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Левая панель
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Правая панель
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обзор
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Лента новостей
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Лента новостей">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Загрузка
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поиск
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Выбор новостей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Добавление в сводку
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Просмотр полного текста
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Сводка
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Сводка">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Возможности
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Тип отчёта
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-llm-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. LLM Pipeline — автоматическая классификация
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. LLM Pipeline — автоматическая классификация">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как использовать
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Этапы pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Прогресс
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результаты
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обратная связь (обучение системы)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Действия с результатами
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Классификация (ручная)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Отчёты
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. База знаний
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. База знаний">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Просмотр
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Редактирование решения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG-индекс прошлых сводок
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Архив отчётов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Управление пользователями (Администратор)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Горячие клавиши
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Тема оформления
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Типичные сценарии работы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Типичные сценарии работы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сценарий 1: Быстрая сводка с LLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сценарий 2: Ручной отбор
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сценарий 3: Обучение системы
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сценарий 4: Настройка фильтров источников
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Советы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="gena-20">GeNA 2.0 — Руководство пользователя<a class="headerlink" href="#gena-20" title="Permanent link">&para;</a></h1>
+<p><strong>Система медиа-мониторинга и подготовки информационных сводок</strong></p>
+<hr />
+<h2 id="_1">Содержание<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#1-вход-в-систему">Вход в систему</a></li>
+<li><a href="#2-интерфейс--общий-обзор">Интерфейс — общий обзор</a></li>
+<li><a href="#3-лента-новостей">Лента новостей</a></li>
+<li><a href="#4-сводка">Сводка</a></li>
+<li><a href="#5-llm-pipeline--автоматическая-классификация">LLM Pipeline — автоматическая классификация</a></li>
+<li><a href="#6-классификация-ручная">Классификация (ручная)</a></li>
+<li><a href="#7-отчёты">Отчёты</a></li>
+<li><a href="#8-база-знаний">База знаний</a></li>
+<li><a href="#9-архив-отчётов">Архив отчётов</a></li>
+<li><a href="#10-управление-пользователями-администратор">Управление пользователями</a></li>
+<li><a href="#11-горячие-клавиши">Горячие клавиши</a></li>
+<li><a href="#12-тема-оформления">Тема оформления</a></li>
+<li><a href="#13-типичные-сценарии-работы">Типичные сценарии работы</a></li>
+</ol>
+<hr />
+<h2 id="1">1. Вход в систему<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Откройте браузер и перейдите по адресу системы.</li>
+<li>Введите <strong>логин</strong> и <strong>пароль</strong>, выданные администратором.</li>
+<li>Нажмите <strong>«Войти»</strong>.</li>
+</ol>
+<blockquote>
+<p>Для выхода нажмите иконку <strong>⎋</strong> (стрелка вправо) рядом с вашим именем в левой панели.</p>
+</blockquote>
+<hr />
+<h2 id="2">2. Интерфейс — общий обзор<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<p>Интерфейс разделён на три колонки:</p>
+<div class="highlight"><pre><span></span><code>┌──────────────┬──────────────────────────┬──────────────┐
+│  ЛЕВАЯ       │      ОСНОВНОЙ            │   ПРАВАЯ     │
+│  ПАНЕЛЬ      │      КОНТЕНТ             │   ПАНЕЛЬ     │
+│              │                          │              │
+│ • Навигация  │ • Лента новостей         │ • Статистика │
+│ • Фильтры    │ • Сводка                 │ • Топ источн.│
+│ • Источники  │ • Pipeline               │ • Горячие    │
+│ • Тема       │ • Классификация          │   клавиши    │
+│              │ • Отчёты / Архив         │              │
+│              │ • База знаний            │              │
+└──────────────┴──────────────────────────┴──────────────┘
+</code></pre></div>
+<h3 id="_2">Левая панель<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Навигация</strong> — переключение между разделами (Лента, Сводка, Pipeline, и т.д.)</li>
+<li><strong>Фильтры</strong> — сохранённые наборы источников (можно создавать свои)</li>
+<li><strong>Источники</strong> — список всех 72 источников с галочками (отмечайте нужные)</li>
+<li><strong>Кнопка темы</strong> 🌙/☀️ — переключение тёмной/светлой темы</li>
+</ul>
+<h3 id="_3">Правая панель<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Статистика</strong> — количество загруженных новостей и новостей в сводке</li>
+<li><strong>Топ-источники</strong> — какие источники дали больше новостей</li>
+<li><strong>Горячие клавиши</strong> — подсказка</li>
+</ul>
+<h3 id="_4">Обзор<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>Стартовая страница показывает:</p>
+<ul>
+<li><strong>6 карточек:</strong> отчётов в архиве, новостей в отчётах, отчётов за 7 дней,
+  новостей за сегодня, постов Telegram за сегодня и новостей в рабочей сводке;</li>
+<li><strong>график сводок за 14 дней</strong> и распределение по типам;</li>
+<li><strong>последние отчёты</strong>;</li>
+<li><strong>активные задачи</strong>, включая работу парсеров и синхронизации Telegram.</li>
+</ul>
+<p>Данные обновляются автоматически каждые <strong>10 секунд</strong>, при возврате на вкладку
+и по кнопке <strong>«Обновить»</strong>. Если ничего не выполняется, в блоке задач написано
+«Сейчас ничего не выполняется».</p>
+<hr />
+<h2 id="3">3. Лента новостей<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<h3 id="_5">Загрузка<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Установите даты <strong>«С»</strong> и <strong>«По»</strong> (по умолчанию — сегодняшний день).</li>
+<li>В левой панели <strong>отметьте источники</strong> (или выберите сохранённый фильтр).</li>
+<li>Нажмите кнопку <strong>«Загрузить»</strong> (или клавишу <strong>F5</strong>).</li>
+</ol>
+<p>Новости загружаются из базы данных и отображаются карточками.</p>
+<h3 id="_6">Поиск<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>Строка поиска фильтрует новости <strong>по заголовку и тексту</strong> в реальном времени.</p>
+<h3 id="_7">Выбор новостей<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Кликните <strong>галочку</strong> на карточке новости — она добавится в выбранные.</li>
+<li><strong>«Выбрать все»</strong> — отметить все загруженные новости.</li>
+<li><strong>«Снять выбор»</strong> — снять все галочки.</li>
+</ul>
+<h3 id="_8">Добавление в сводку<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>Выберите нужные новости и нажмите <strong>«В сводку»</strong>. Они перенесутся в раздел <strong>Сводка</strong>.</p>
+<h3 id="_9">Просмотр полного текста<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>Кликните на <strong>заголовок</strong> новости — откроется модальное окно с полным текстом.</p>
+<hr />
+<h2 id="4">4. Сводка<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p>Раздел <strong>«Сводка»</strong> — это ваша рабочая подборка новостей для будущего отчёта.</p>
+<h3 id="_10">Возможности<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Кнопка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Классифицировать по рубрикам</td>
+<td><strong>Классифицировать</strong></td>
+</tr>
+<tr>
+<td>Удалить отмеченные</td>
+<td><strong>Удалить отмеченные</strong></td>
+</tr>
+<tr>
+<td>Экспортировать в Word</td>
+<td><strong>Выгрузить в Word</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_11">Тип отчёта<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>Выберите тип из выпадающего списка:
+- <strong>Экономика</strong> — экономическая обстановка
+- <strong>Обзор СМИ</strong> — обзор средств массовой информации
+- <strong>ЧП</strong> — чрезвычайные происшествия</p>
+<p>Тип влияет на ML-модели и рубрики при классификации.</p>
+<hr />
+<h2 id="5-llm-pipeline">5. LLM Pipeline — автоматическая классификация<a class="headerlink" href="#5-llm-pipeline" title="Permanent link">&para;</a></h2>
+<p><strong>Самый мощный инструмент</strong> — полностью автоматический отбор и классификация новостей в 4 этапа.</p>
+<h3 id="_12">Как использовать<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Загрузите новости</strong> в ленте (раздел «Лента новостей»).</li>
+<li>Перейдите в раздел <strong>«LLM Pipeline»</strong>.</li>
+<li>Выберите <strong>тип отчёта</strong> (Экономика / Обзор СМИ / ЧП).</li>
+<li>При необходимости <strong>настройте пороги</strong> ползунками.</li>
+<li>Нажмите <strong>«Запустить pipeline»</strong>.</li>
+</ol>
+<h3 id="pipeline">Этапы pipeline<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Новости → [1: ML-фильтр] → [2: Группировка] → [3: LLM+RAG] → [4: Рубрикация]
+</code></pre></div>
+<p><strong>Этап 1 — ML-фильтр:</strong>
+Локальная ML-модель отсеивает заведомо нерелевантные новости.
+- <em>Ползунок ML-порог:</em> чем выше — тем строже отбор (по умолчанию 75%).</p>
+<p><strong>Этап 2 — Группировка:</strong>
+Новости об одном событии из разных СМИ объединяются в одну.
+- <em>Ползунок Группировка:</em> чем ниже — тем агрессивнее объединение (по умолчанию 55%).</p>
+<p><strong>Этап 3 — LLM + RAG:</strong>
+Нейросеть (qwen3.6) анализирует каждую новость с учётом:
+- Базы знаний (примеры ваших прошлых решений)
+- Прошлых сводок (RAG — поиск похожих тем)
+- Количества упоминаний и источников
+- <em>Ползунок RAG-порог:</em> какие совпадения считать релевантными (по умолчанию 50%).</p>
+<p><strong>Этап 4 — Рубрикация:</strong>
+Отобранные новости распределяются по тематическим рубрикам.</p>
+<h3 id="_13">Прогресс<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p>Каждый этап показывает свой статус и прогресс-бар. Общий прогресс виден внизу.</p>
+<h3 id="_14">Результаты<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<p>После завершения вы увидите:
+- <strong>Сводку</strong> — сколько новостей на каждом этапе
+- <strong>Группы</strong> — объединённые дубликаты (значок ×N показывает количество упоминаний)
+- <strong>Решения LLM</strong> — для каждой новости: ДА/НЕТ с обоснованием
+- <strong>Рубрикация</strong> — итоговое распределение по темам</p>
+<h3 id="_15">Обратная связь (обучение системы)<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<p>Для каждого решения LLM есть кнопки <strong>👍</strong> и <strong>👎</strong>:
+- <strong>👍</strong> — «Согласен, новость важная» → сохраняется как пример ДА
+- <strong>👎</strong> — «Не согласен, новость неважная» → сохраняется как пример НЕТ</p>
+<p>Эти примеры попадают в <strong>базу знаний</strong> и улучшают будущие решения LLM.</p>
+<p>Кнопка <strong>«Сохранить все решения LLM в базу знаний»</strong> — массовое сохранение всех решений.</p>
+<h3 id="_16">Действия с результатами<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>«Перенести в сводку»</strong> — переносит одобренные новости в раздел Сводка</li>
+<li><strong>«Экспортировать в Word»</strong> — сразу выгружает в DOCX</li>
+</ul>
+<blockquote>
+<p><strong>Кликните на заголовок</strong> в списке решений LLM — раскроется дополнительная информация: текст, источники, альтернативные заголовки, совпадения из прошлых сводок.</p>
+</blockquote>
+<hr />
+<h2 id="6">6. Классификация (ручная)<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p>Упрощённая классификация без LLM — только на ML-моделях.</p>
+<ol>
+<li><strong>Загрузите новости</strong> и выберите их в ленте.</li>
+<li>Перейдите в раздел <strong>«Классификация»</strong>.</li>
+<li>Выберите <strong>тип</strong> и <strong>порог ML-модели</strong>.</li>
+<li>Опционально включите <strong>LLM-фильтр</strong> (2-й этап).</li>
+<li>Нажмите <strong>«Запустить классификацию»</strong> (или <strong>F4</strong>).</li>
+</ol>
+<hr />
+<h2 id="7">7. Отчёты<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<p>Раздел для <strong>сохранения и загрузки</strong> подборок новостей.</p>
+<table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Создать отчёт</strong></td>
+<td>Сохраняет текущую сводку под именем</td>
+</tr>
+<tr>
+<td><strong>Загрузить</strong></td>
+<td>Загружает ранее сохранённый набор новостей</td>
+</tr>
+<tr>
+<td><strong>Сохранить сводку</strong></td>
+<td>Перезаписывает существующий отчёт текущей сводкой</td>
+</tr>
+<tr>
+<td><strong>Удалить</strong> 🗑️</td>
+<td>Удаляет отчёт</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8">8. База знаний<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
+<p>Раздел управления <strong>примерами для обучения LLM</strong> (few-shot).</p>
+<h3 id="_17">Просмотр<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Фильтр по <strong>типу отчёта</strong> (Экономика / Обзор СМИ / ЧП)</li>
+<li>Фильтр по <strong>решению</strong> (ДА / НЕТ)</li>
+<li>Список обновляется при смене фильтров и после сохранения изменений</li>
+</ul>
+<p>Каждый пример показывает:
+- Заголовок новости
+- Решение (ДА/НЕТ) и обоснование
+- Кнопки <strong>«Изменить»</strong>, <strong>«Выкл/Вкл»</strong> и удаления</p>
+<h3 id="_18">Редактирование решения<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Нажмите <strong>«Изменить»</strong> у нужного примера.</li>
+<li>Измените тип сводки, решение <strong>ДА/НЕТ</strong> или обоснование.</li>
+<li>Нажмите <strong>«Сохранить»</strong>. Новое решение сразу попадёт в следующие few-shot промпты.</li>
+<li><strong>«Отмена»</strong> закрывает редактор без сохранения.</li>
+</ol>
+<h3 id="rag-">RAG-индекс прошлых сводок<a class="headerlink" href="#rag-" title="Permanent link">&para;</a></h3>
+<p>В нижней части раздела — управление индексом прошлых отчётов:</p>
+<table>
+<thead>
+<tr>
+<th>Кнопка</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Сканировать DOCX-отчёты</strong></td>
+<td>Собирает заголовки из ранее созданных сводок на сетевом диске</td>
+</tr>
+<tr>
+<td><strong>Перегенерировать эмбеддинги</strong></td>
+<td>Создаёт/обновляет векторные представления для RAG-поиска</td>
+</tr>
+<tr>
+<td><strong>Статистика</strong></td>
+<td>Показывает количество записей в индексе</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Зачем RAG?</strong> Система проверяет, были ли похожие темы в прошлых сводках. Если тема уже освещалась — LLM это учтёт при принятии решения.</p>
+</blockquote>
+<hr />
+<h2 id="9">9. Архив отчётов<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
+<p>Таблица со <strong>всеми сгенерированными отчётами</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Столбец</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Дата</td>
+<td>Когда создан</td>
+</tr>
+<tr>
+<td>Пользователь</td>
+<td>Кто создал</td>
+</tr>
+<tr>
+<td>Тип отчёта</td>
+<td>Экономика / Обзор СМИ / ЧП</td>
+</tr>
+<tr>
+<td>Файл</td>
+<td>Имя файла DOCX</td>
+</tr>
+<tr>
+<td>Новостей</td>
+<td>Количество новостей в отчёте</td>
+</tr>
+<tr>
+<td>Статус</td>
+<td>Успешно / Ошибка</td>
+</tr>
+<tr>
+<td>Путь</td>
+<td>Путь на сетевом диске</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10">10. Управление пользователями (Администратор)<a class="headerlink" href="#10" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>Этот раздел доступен только пользователям с ролью <strong>Администратор</strong>.</p>
+</blockquote>
+<ul>
+<li><strong>Добавить</strong> пользователя (логин, пароль, имя, роль)</li>
+<li><strong>Изменить</strong> пароль или роль существующего пользователя</li>
+<li><strong>Удалить</strong> пользователя</li>
+</ul>
+<hr />
+<h2 id="11">11. Горячие клавиши<a class="headerlink" href="#11" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F5</strong></td>
+<td>Загрузить новости</td>
+</tr>
+<tr>
+<td><strong>F4</strong></td>
+<td>Запустить классификацию</td>
+</tr>
+<tr>
+<td><strong>Ctrl+A</strong></td>
+<td>Выбрать все новости</td>
+</tr>
+<tr>
+<td><strong>/</strong></td>
+<td>Перейти в поиск</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Закрыть модальное окно</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="12">12. Тема оформления<a class="headerlink" href="#12" title="Permanent link">&para;</a></h2>
+<p>Нажмите иконку <strong>🌙</strong> (луна) в нижней части левой панели для переключения между <strong>тёмной</strong> и <strong>светлой</strong> темой. Выбор сохраняется в браузере.</p>
+<hr />
+<h2 id="13">13. Типичные сценарии работы<a class="headerlink" href="#13" title="Permanent link">&para;</a></h2>
+<h3 id="1-llm">Сценарий 1: Быстрая сводка с LLM<a class="headerlink" href="#1-llm" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Установите период → <strong>Загрузить</strong> (F5)</li>
+<li>Перейдите в <strong>LLM Pipeline</strong></li>
+<li>Выберите тип → <strong>Запустить pipeline</strong></li>
+<li>Просмотрите решения LLM, дайте обратную связь (👍/👎)</li>
+<li><strong>Перенести в сводку</strong> → <strong>Выгрузить в Word</strong></li>
+</ol>
+<h3 id="2_1">Сценарий 2: Ручной отбор<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Установите период → <strong>Загрузить</strong> (F5)</li>
+<li>Просмотрите новости, отмечайте нужные галочками</li>
+<li><strong>В сводку</strong> → перейдите в Сводку</li>
+<li>Выберите тип → <strong>Классифицировать</strong> (раскидает по рубрикам)</li>
+<li><strong>Выгрузить в Word</strong></li>
+</ol>
+<h3 id="3_1">Сценарий 3: Обучение системы<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Запустите <strong>LLM Pipeline</strong> на свежих новостях</li>
+<li>Для каждого решения нажимайте <strong>👍</strong> (согласен) или <strong>👎</strong> (не согласен)</li>
+<li>Со временем LLM будет всё точнее понимать, какие новости важны для вашего типа сводки</li>
+</ol>
+<h3 id="4_1">Сценарий 4: Настройка фильтров источников<a class="headerlink" href="#4_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Отметьте нужные источники в левой панели</li>
+<li>Нажмите <strong>«+»</strong> рядом с выпадающим списком фильтров</li>
+<li>Введите название → <strong>Сохранить фильтр</strong></li>
+<li>Теперь можно быстро переключаться через выпадающий список</li>
+</ol>
+<hr />
+<h2 id="_19">Советы<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Данные сохраняются</strong> в браузере на 12 часов — при обновлении страницы вы не потеряете загруженные новости и сводку.</li>
+<li><strong>RAG работает лучше</strong> с большим индексом — регулярно нажимайте «Сканировать DOCX-отчёты» после создания сводок.</li>
+<li><strong>Порог ML</strong> 75% — хороший баланс. Слишком низкий (30%) пропустит мусор, слишком высокий (95%) отсечёт релевантные.</li>
+<li><strong>Группировка</strong> 55% — оптимальное значение. Снижайте, если дубликатов слишком много.</li>
+<li><strong>Обратная связь (👍/👎)</strong> — самый эффективный способ улучшить работу системы. Чем больше примеров, тем точнее LLM.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
+        
+          
+          <a href="status.html" class="md-footer__link md-footer__link--prev" aria-label="Назад: Состояние и план">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Назад
+              </span>
+              <div class="md-ellipsis">
+                Состояние и план
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="technical.html" class="md-footer__link md-footer__link--next" aria-label="Вперед: Техническая документация">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Вперед
+              </span>
+              <div class="md-ellipsis">
+                Техническая документация
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

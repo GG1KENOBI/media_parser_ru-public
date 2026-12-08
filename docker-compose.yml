@@ -1,0 +1,67 @@
+# GeNA 2.0: web + worker + Redis.
+# PostgreSQL состояния — внешний (GENA_STATE_DB в .env), как на сервере 125.
+#
+# Перед запуском:
+#   1. В .env задайте GENA_STATE_DB (postgresql+psycopg2://...).
+#   2. Смонтируйте модели и SMB-папку (см. комментарии ниже).
+#   3. docker compose up -d --build
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      GENA_STATE_DB: ${GENA_STATE_DB:?Set GENA_STATE_DB in .env (PostgreSQL URL)}
+      USE_WAITRESS: "1"
+      PORT: "5000"
+      FLASK_DEBUG: "0"
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-5001}:5000"
+    volumes:
+      - chroma-data:/app/web/chroma_db
+      # Модели классификатора (раскомментируйте при наличии):
+      # - ./models:/app/models:ro
+      # - ./modelsSMI:/app/modelsSMI:ro
+      # - ./modelsCHP:/app/modelsCHP:ro
+      # SMB-папка отчётов (внутри контейнера путь должен совпадать с REPORT_SHARE_PATH):
+      # - /mnt/gena-reports:/reports:ro
+
+  worker:
+    build: .
+    restart: unless-stopped
+    command: ["python", "-m", "web.worker"]
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      GENA_STATE_DB: ${GENA_STATE_DB:?Set GENA_STATE_DB in .env (PostgreSQL URL)}
+      FLASK_DEBUG: "0"
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - chroma-data:/app/web/chroma_db
+      # - ./models:/app/models:ro
+      # - ./modelsSMI:/app/modelsSMI:ro
+      # - ./modelsCHP:/app/modelsCHP:ro
+      # - /mnt/gena-reports:/reports:ro
+
+volumes:
+  redis-data:
+  chroma-data:

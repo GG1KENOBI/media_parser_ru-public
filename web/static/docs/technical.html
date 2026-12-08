@@ -1,0 +1,2754 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Медиа-мониторинг и подготовка информационных сводок">
+      
+      
+      
+      
+        <link rel="prev" href="user-guide.html">
+      
+      
+        <link rel="next" href="telegram.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Техническая документация - GeNA 2.0</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="styles.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gena-20" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="index.html" title="GeNA 2.0" class="md-header__button md-logo" aria-label="GeNA 2.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            GeNA 2.0
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Техническая документация
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="GeNA 2.0" class="md-nav__button md-logo" aria-label="GeNA 2.0" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    GeNA 2.0
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="status.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Состояние и план
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="user-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Руководство пользователя
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Техническая документация
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="technical.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Техническая документация
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Содержание
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обзор системы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архитектура
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Потоки данных
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Потоки данных">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поток сбора новостей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поток классификации
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поток генерации отчёта
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline классификации
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipeline классификации">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ml-0-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Этап 1: ML-фильтр (0% → 20%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-20-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Этап 2: Группировка (20% → 35%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-llm-rag-35-80" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Этап 3: LLM + RAG (35% → 80%)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Этап 3: LLM + RAG (35% → 80%)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#llm-ollama-qwen36latest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LLM (Ollama qwen3.6:latest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-retrieval-augmented-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG (Retrieval-Augmented Generation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-80-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Этап 4: Рубрикация (80% → 100%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        База данных
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="База данных">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgresql-gena_db" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL (GENA_DB) — Новости
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sqlite-postgresql-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        БД состояния (SQLite локально / PostgreSQL production)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="БД состояния (SQLite локально / PostgreSQL production)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#users" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        users
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#report_archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        report_archive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fewshot_examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fewshot_examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#report_news_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        report_news_index
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API endpoints
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API endpoints">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Новости
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#telegram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Новости и Telegram
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Генерация отчётов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Управление задачами
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#few-shot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        База знаний (Few-Shot)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аутентификация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архив
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Фильтры
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сервисы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Сервисы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#classifierpy-ml-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        classifier.py — ML и LLM классификация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ragpy-rag-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rag.py — RAG-сервис
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#report_builderpy-docx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        report_builder.py — Генерация DOCX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network_sharepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        network_share.py — Сетевой диск
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#taskspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tasks.py — Фоновые задачи
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Парсеры
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Парсеры">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Структура
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Паттерн парсера
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Расписание
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Конфигурация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Развёртывание
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Развёртывание">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Требования
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Зависимости Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Переменные окружения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Структура файлов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диаграммы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="telegram.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telegram-каталог
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="parsers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Парсеры и посты TG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="delivery.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Доставка сводок
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Архитектура
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deployment.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Развёртывание
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="native-windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Нативный запуск Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="backup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Резервное копирование
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Содержание
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Обзор системы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архитектура
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Потоки данных
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Потоки данных">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поток сбора новостей
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поток классификации
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Поток генерации отчёта
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline классификации
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipeline классификации">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ml-0-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Этап 1: ML-фильтр (0% → 20%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-20-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Этап 2: Группировка (20% → 35%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-llm-rag-35-80" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Этап 3: LLM + RAG (35% → 80%)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Этап 3: LLM + RAG (35% → 80%)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#llm-ollama-qwen36latest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LLM (Ollama qwen3.6:latest)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag-retrieval-augmented-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG (Retrieval-Augmented Generation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-80-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Этап 4: Рубрикация (80% → 100%)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        База данных
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="База данных">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgresql-gena_db" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL (GENA_DB) — Новости
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sqlite-postgresql-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        БД состояния (SQLite локально / PostgreSQL production)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="БД состояния (SQLite локально / PostgreSQL production)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#users" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        users
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#report_archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        report_archive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fewshot_examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fewshot_examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#report_news_index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        report_news_index
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API endpoints
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="API endpoints">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Новости
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#telegram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Новости и Telegram
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Генерация отчётов
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Управление задачами
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#few-shot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        База знаний (Few-Shot)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Аутентификация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архив
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Фильтры
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Сервисы
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Сервисы">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#classifierpy-ml-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        classifier.py — ML и LLM классификация
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ragpy-rag-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rag.py — RAG-сервис
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#report_builderpy-docx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        report_builder.py — Генерация DOCX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network_sharepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        network_share.py — Сетевой диск
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#taskspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tasks.py — Фоновые задачи
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Парсеры
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Парсеры">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Структура
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Паттерн парсера
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Расписание
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Конфигурация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Развёртывание
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Развёртывание">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Требования
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Зависимости Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Переменные окружения
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Структура файлов
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Диаграммы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="gena-20">GeNA 2.0 — Техническая документация<a class="headerlink" href="#gena-20" title="Permanent link">&para;</a></h1>
+<p><strong>Система медиа-мониторинга и подготовки информационных сводок</strong></p>
+<blockquote>
+<p>Актуальная целевая схема — <a href="architecture.html">architecture.md</a>: web + worker + Redis + PostgreSQL. Локально допустим fallback (SQLite + потоки).</p>
+</blockquote>
+<hr />
+<h2 id="_1">Содержание<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#обзор-системы">Обзор системы</a></li>
+<li><a href="#архитектура">Архитектура</a></li>
+<li><a href="#потоки-данных">Потоки данных</a></li>
+<li><a href="#pipeline-классификации">Pipeline классификации</a></li>
+<li><a href="#база-данных">База данных</a></li>
+<li><a href="#api-endpoints">API endpoints</a></li>
+<li><a href="#сервисы">Сервисы</a></li>
+<li><a href="#парсеры">Парсеры</a></li>
+<li><a href="#конфигурация">Конфигурация</a></li>
+<li><a href="#развёртывание">Развёртывание</a></li>
+</ol>
+<hr />
+<h2 id="_2">Обзор системы<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>GeNA (Generator of News Analytics) — система автоматического мониторинга русскоязычных СМИ, классификации новостей и генерации информационных сводок в формате DOCX.</p>
+<p><strong>Ключевые возможности:</strong>
+- Сбор новостей из <strong>72 источников</strong> (RSS + web scraping)
+- <strong>4-этапный pipeline</strong> классификации: ML → Группировка → LLM+RAG → Рубрикация
+- <strong>LLM-доклассификация</strong> через Ollama (qwen3.6:latest)
+- <strong>Расписания и история задач</strong> хранятся в БД состояния (SQLite локально / PostgreSQL в production) и переживают рестарт
+- <strong>RAG</strong> из прошлых отчётов с Ollama embeddings (nomic-embed-text)
+- <strong>База знаний</strong> (few-shot learning) — итеративное обучение на решениях аналитика
+- Генерация <strong>DOCX</strong> с оглавлением, стилями, нумерацией страниц
+- Сохранение на <strong>сетевой диск</strong> (SMB)
+- Веб-интерфейс (<strong>SPA</strong>) с тёмной/светлой темой</p>
+<hr />
+<h2 id="_3">Архитектура<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><a href="architecture-target.html">Интерактивная целевая схема</a></p>
+<p><strong>Компоненты:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>Технология</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend</td>
+<td>React + Vite + Tailwind + shadcn/ui</td>
+<td>SPA: лента, сводка, pipeline, архив, настройки, Telegram</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Flask + SQLAlchemy</td>
+<td>REST API, роутинг, аутентификация</td>
+</tr>
+<tr>
+<td>ML модели</td>
+<td>scikit-learn (pickle)</td>
+<td>Бинарная классификация + рубрикация</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>Ollama (qwen3.6:latest)</td>
+<td>Доклассификация с контекстом</td>
+</tr>
+<tr>
+<td>Embeddings</td>
+<td>Ollama (all-minilm)</td>
+<td>Векторизация для RAG</td>
+</tr>
+<tr>
+<td>News DB</td>
+<td>PostgreSQL</td>
+<td>Хранение новостей от парсеров</td>
+</tr>
+<tr>
+<td>DB состояния</td>
+<td>SQLite локально / PostgreSQL production</td>
+<td>Пользователи, архив, база знаний, расписания, задания</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>SMB (\\192.168.10.252)</td>
+<td>Хранение DOCX отчётов</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Graphviz исходник: architecture.dot</summary>
+
+<div class="highlight"><pre><span></span><code>Файл: docs/architecture.dot
+Рендеринг: dot -Tsvg architecture.dot -o architecture.svg
+</code></pre></div>
+</details>
+
+<hr />
+<h2 id="_4">Потоки данных<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p><img alt="Потоки данных" src="dataflow.svg" /></p>
+<h3 id="_5">Поток сбора новостей<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>RSS/Web → Парсеры (40+) → JSON → gena_db.py → PostgreSQL (texts)
+</code></pre></div>
+<h3 id="_6">Поток классификации<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>PostgreSQL → /api/news → /api/pipeline → ML → Группировка → LLM+RAG → Рубрикация → UI
+</code></pre></div>
+<h3 id="_7">Поток генерации отчёта<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Рубрицированные новости → report_builder.py → DOCX → network_share.py → SMB
+</code></pre></div>
+<hr />
+<h2 id="pipeline">Pipeline классификации<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
+<p><img alt="Pipeline" src="pipeline.svg" /></p>
+<h3 id="1-ml-0-20">Этап 1: ML-фильтр (0% → 20%)<a class="headerlink" href="#1-ml-0-20" title="Permanent link">&para;</a></h3>
+<p><strong>Бинарная классификация</strong> — отсеивает заведомо нерелевантные новости.</p>
+<ul>
+<li><strong>Модели:</strong> scikit-learn, сохранённые в pickle</li>
+<li><strong>Порог:</strong> настраивается ползунком (30-95%, по умолчанию 75%)</li>
+<li><strong>Варианты:</strong></li>
+<li><code>models/</code> → Экономика vs Мимо</li>
+<li><code>modelsSMI/</code> → Обзор СМИ vs Мимо</li>
+<li><code>modelsCHP/</code> → ЧП vs Мимо</li>
+<li><strong>Вход:</strong> текст новости → <code>predict_proba</code> → probability</li>
+<li><strong>Выход:</strong> только те, где probability ≥ threshold</li>
+</ul>
+<h3 id="2-20-35">Этап 2: Группировка (20% → 35%)<a class="headerlink" href="#2-20-35" title="Permanent link">&para;</a></h3>
+<p><strong>Объединяет дубликаты</strong> об одном событии от разных источников.</p>
+<ul>
+<li><strong>Алгоритм:</strong> <code>difflib.SequenceMatcher</code> по нормализованным заголовкам</li>
+<li><strong>Порог:</strong> настраивается ползунком (30-85%, по умолчанию 55%)</li>
+<li><strong>Нормализация:</strong> lowercase, удаление пунктуации, коллапс пробелов</li>
+<li><strong>Выход каждой группы:</strong></li>
+<li><code>mention_count</code> — сколько раз упоминалось</li>
+<li><code>mention_sources</code> — список источников</li>
+<li><code>similar_headlines</code> — альтернативные заголовки</li>
+<li>Представитель — новость с самым длинным текстом</li>
+</ul>
+<h3 id="3-llm-rag-35-80">Этап 3: LLM + RAG (35% → 80%)<a class="headerlink" href="#3-llm-rag-35-80" title="Permanent link">&para;</a></h3>
+<p><strong>Доклассификация через LLM</strong> с контекстом из базы знаний и прошлых отчётов.</p>
+<h4 id="llm-ollama-qwen36latest">LLM (Ollama qwen3.6:latest)<a class="headerlink" href="#llm-ollama-qwen36latest" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Промпт включает:</strong></li>
+<li>Роль аналитика + тип сводки</li>
+<li>Few-shot примеры из базы знаний (ДА/НЕТ + reasoning)</li>
+<li>Информацию об упоминаемости (<code>mention_count</code>, <code>mention_sources</code>)</li>
+<li>RAG-контекст из прошлых сводок (с баллами схожести)</li>
+<li><strong>Ответ:</strong> JSON <code>[{id, decision: "ДА"/"НЕТ", reasoning}]</code></li>
+<li><strong>Батчинг:</strong> по 5 новостей за запрос</li>
+</ul>
+<h4 id="rag-retrieval-augmented-generation">RAG (Retrieval-Augmented Generation)<a class="headerlink" href="#rag-retrieval-augmented-generation" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Эмбеддинги:</strong> Ollama <code>/api/embed</code> с моделью <code>all-minilm</code></li>
+<li><strong>Хранение:</strong> ChromaDB (коллекция <code>report_headlines</code>)</li>
+<li><strong>Поиск:</strong> косинусная схожесть (чистый Python)</li>
+<li><strong>Порог:</strong> настраивается ползунком (20-85%, по умолчанию 50%)</li>
+<li><strong>Fallback:</strong> если эмбеддинги недоступны → <code>SequenceMatcher</code></li>
+<li><strong>Логика для LLM:</strong></li>
+<li>Совпадений ≥ порога → <code>[📁 Похожее: «...» (сх.=0.82)]</code> — поддерживает включение</li>
+<li>Совпадений нет → <code>[📁 Похожих тем НЕ найдено — новая тема]</code> — оцени по сути</li>
+<li>Балл &gt;0.7 = очень похожая тема, 0.5-0.7 = частичное совпадение</li>
+</ul>
+<h3 id="4-80-100">Этап 4: Рубрикация (80% → 100%)<a class="headerlink" href="#4-80-100" title="Permanent link">&para;</a></h3>
+<p><strong>Распределение по тематическим рубрикам</strong> — вторичная ML-классификация.</p>
+<ul>
+<li><strong>Модели:</strong> scikit-learn (pickle), отдельные наборы для каждого типа</li>
+<li><strong>Рубрики:</strong></li>
+<li>Экономика: 4 рубрики</li>
+<li>Обзор СМИ: 30+ рубрик</li>
+<li>ЧП: 20+ рубрик (типы инцидентов)</li>
+</ul>
+<hr />
+<h2 id="_8">База данных<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><img alt="Схема БД" src="database.svg" /></p>
+<h3 id="postgresql-gena_db">PostgreSQL (GENA_DB) — Новости<a class="headerlink" href="#postgresql-gena_db" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Сервер: 192.168.10.125:5432
+БД:     GENA_DB
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>serial PK</td>
+<td>ID записи</td>
+</tr>
+<tr>
+<td>caption</td>
+<td>text</td>
+<td>Заголовок</td>
+</tr>
+<tr>
+<td>text</td>
+<td>text</td>
+<td>Полный текст</td>
+</tr>
+<tr>
+<td>source</td>
+<td>int</td>
+<td>ID источника (→ SOURCE_MAPPING)</td>
+</tr>
+<tr>
+<td>pubDate</td>
+<td>timestamp</td>
+<td>Дата публикации</td>
+</tr>
+<tr>
+<td>loadDate</td>
+<td>timestamp</td>
+<td>Дата загрузки</td>
+</tr>
+<tr>
+<td>url</td>
+<td>text</td>
+<td>URL оригинала</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sqlite-postgresql-production">БД состояния (SQLite локально / PostgreSQL production)<a class="headerlink" href="#sqlite-postgresql-production" title="Permanent link">&para;</a></h3>
+<h4 id="users">users<a class="headerlink" href="#users" title="Permanent link">&para;</a></h4>
+<p>Аутентификация и роли (<code>admin</code> / <code>user</code>).</p>
+<h4 id="report_archive">report_archive<a class="headerlink" href="#report_archive" title="Permanent link">&para;</a></h4>
+<p>История сгенерированных отчётов (кто, когда, файл, статус).</p>
+<h4 id="fewshot_examples">fewshot_examples<a class="headerlink" href="#fewshot_examples" title="Permanent link">&para;</a></h4>
+<p>База знаний для few-shot learning LLM:
+- <code>report_type</code> — тип сводки
+- <code>decision</code> — ДА/НЕТ
+- <code>caption</code> + <code>text_preview</code> — пример
+- <code>reasoning</code> — обоснование
+- <code>is_active</code> — можно деактивировать без удаления</p>
+<h4 id="report_news_index">report_news_index<a class="headerlink" href="#report_news_index" title="Permanent link">&para;</a></h4>
+<p>RAG-индекс прошлых сводок:
+- <code>headline</code> + <code>headline_lower</code> — заголовок (нормализованный для поиска)
+- <code>embedding</code> — вектор от all-minilm (ChromaDB)
+- <code>rubric</code>, <code>report_type</code>, <code>report_date</code> — метаданные</p>
+<hr />
+<h2 id="api-endpoints">API endpoints<a class="headerlink" href="#api-endpoints" title="Permanent link">&para;</a></h2>
+<h3 id="_9">Новости<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/news</code></td>
+<td>Получение новостей с фильтрами (даты, источники, поиск)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/classify</code></td>
+<td>Бинарная ML-классификация</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/classify_for_report</code></td>
+<td>Рубрикация по темам</td>
+</tr>
+</tbody>
+</table>
+<h3 id="telegram">Новости и Telegram<a class="headerlink" href="#telegram" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/news/stats</code></td>
+<td>Количество новостей за текущие сутки по <code>PDate</code></td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/tg/posts/stats</code></td>
+<td>Всего/за сегодня постов, каналы, ошибки, последняя синхронизация</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pipeline_1">Pipeline<a class="headerlink" href="#pipeline_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/pipeline</code></td>
+<td>Запуск 4-этапного pipeline (фоновая задача)</td>
+</tr>
+</tbody>
+</table>
+<p>Параметры:
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"news"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="err">...</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"report_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Экономика"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"ml_threshold"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.75</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"group_threshold"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.55</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rag_threshold"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span>
+<span class="p">}</span>
+</code></pre></div></p>
+<h3 id="_10">Генерация отчётов<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/export</code></td>
+<td>Синхронная генерация DOCX</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/export_async</code></td>
+<td>Асинхронная с прогрессом</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_11">Управление задачами<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/tasks</code></td>
+<td>Список задач пользователя</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/tasks?include_system=1</code></td>
+<td>Задачи пользователя + системные (парсеры, Telegram)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/tasks/&lt;id&gt;</code></td>
+<td>Статус задачи</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/tasks/&lt;id&gt;/stream</code></td>
+<td>SSE-поток прогресса</td>
+</tr>
+</tbody>
+</table>
+<h3 id="few-shot">База знаний (Few-Shot)<a class="headerlink" href="#few-shot" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/knowledge</code></td>
+<td>Список примеров (фильтр: тип, решение)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/knowledge</code></td>
+<td>Добавить пример (с дедупликацией)</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/api/knowledge/&lt;id&gt;</code></td>
+<td>Обновить решение, обоснование, тип или активность</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/api/knowledge/&lt;id&gt;</code></td>
+<td>Удалить пример</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/knowledge/batch</code></td>
+<td>Пакетное добавление</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rag">RAG<a class="headerlink" href="#rag" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/rag/scan</code></td>
+<td>Сканирование DOCX с сетевого диска</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/rag/stats</code></td>
+<td>Статистика индекса (кол-во, эмбеддинги)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/rag/reindex</code></td>
+<td>Дозаполнение эмбеддингов</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/rag/search</code></td>
+<td>Поиск похожих (threshold)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_12">Аутентификация<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET/POST</td>
+<td><code>/login</code></td>
+<td>Страница входа</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/logout</code></td>
+<td>Выход</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/me</code></td>
+<td>Текущий пользователь</td>
+</tr>
+<tr>
+<td>GET/POST/PUT/DELETE</td>
+<td><code>/api/users</code></td>
+<td>Управление пользователями (admin)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_13">Архив<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/archive</code></td>
+<td>История отчётов (пагинация)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_14">Фильтры<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/filters</code></td>
+<td>Сохранённые фильтры источников</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/filters</code></td>
+<td>Создать фильтр</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/api/filters/&lt;name&gt;</code></td>
+<td>Удалить фильтр</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_15">Сервисы<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<h3 id="classifierpy-ml-llm">classifier.py — ML и LLM классификация<a class="headerlink" href="#classifierpy-ml-llm" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>load_models(model_dir, rubrics)</code></td>
+<td>Загрузка pickle моделей (с кэшированием)</td>
+</tr>
+<tr>
+<td><code>classify_news_stage1(news, type, threshold)</code></td>
+<td>Бинарная ML-классификация</td>
+</tr>
+<tr>
+<td><code>classify_news_for_report(news, type)</code></td>
+<td>Рубрикация по подтемам</td>
+</tr>
+<tr>
+<td><code>classify_with_llm(news, type, examples)</code></td>
+<td>Устаревший vLLM endpoint</td>
+</tr>
+<tr>
+<td><code>classify_with_ollama(batch, type, rag_context)</code></td>
+<td>Ollama LLM с few-shot + RAG</td>
+</tr>
+<tr>
+<td><code>group_similar_news(items, threshold)</code></td>
+<td>Группировка дубликатов</td>
+</tr>
+<tr>
+<td><code>run_full_pipeline(items, type, thresholds)</code></td>
+<td>Оркестрация 4 этапов</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ragpy-rag-">rag.py — RAG-сервис<a class="headerlink" href="#ragpy-rag-" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_get_embedding(text)</code></td>
+<td>Ollama /api/embed → float[]</td>
+</tr>
+<tr>
+<td><code>_cosine_similarity(a, b)</code></td>
+<td>Косинусное расстояние</td>
+</tr>
+<tr>
+<td><code>scan_report_directory(path)</code></td>
+<td>Индексация DOCX из сетевой папки</td>
+</tr>
+<tr>
+<td><code>find_similar_from_reports(headline, type, top_n, threshold)</code></td>
+<td>Поиск похожих (vector/text)</td>
+</tr>
+<tr>
+<td><code>reindex_embeddings()</code></td>
+<td>Дозаполнение эмбеддингов</td>
+</tr>
+</tbody>
+</table>
+<h3 id="report_builderpy-docx">report_builder.py — Генерация DOCX<a class="headerlink" href="#report_builderpy-docx" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generate_report_docx(news, type, date)</code></td>
+<td>Форматированный отчёт (TOC, стили)</td>
+</tr>
+<tr>
+<td><code>generate_simple_docx(news, type)</code></td>
+<td>Простой fallback-экспорт</td>
+</tr>
+</tbody>
+</table>
+<h3 id="network_sharepy">network_share.py — Сетевой диск<a class="headerlink" href="#network_sharepy" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Функция</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>save_to_network_share(filepath)</code></td>
+<td>Копирование на SMB (<code>\\192.168.10.252\...</code>)</td>
+</tr>
+<tr>
+<td><code>get_file_name(type, date)</code></td>
+<td>Генерация имени файла</td>
+</tr>
+</tbody>
+</table>
+<h3 id="taskspy">tasks.py — Фоновые задачи<a class="headerlink" href="#taskspy" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Класс/Функция</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TaskManager</code></td>
+<td>Менеджер задач (in-memory, threading)</td>
+</tr>
+<tr>
+<td><code>Task</code></td>
+<td>Задача с progress, SSE listeners, cleanup</td>
+</tr>
+<tr>
+<td><code>create_task(name, func, args)</code></td>
+<td>Создание и запуск в daemon thread</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_16">Парсеры<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<h3 id="_17">Структура<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>ParserbI/
+├── parserbl_1/   # 20+ основных парсеров
+│   ├── 1TV/      # Первый канал
+│   ├── TASS/     # ТАСС
+│   ├── RIA/      # РИА Новости
+│   ├── Lenta/    # Lenta.ru
+│   ├── ...
+├── parserbl_2/   # 14 вторичных источников
+│   ├── RBK/      # РБК
+│   ├── Interfax/ # Интерфакс
+│   ├── ...
+├── parserbl_3/   # 6 специальных парсеров
+│   ├── Vesti/    # Вести
+│   └── ...
+├── gena_db.py    # Загрузчик в PostgreSQL
+└── config.ini    # Расписание запуска
+</code></pre></div>
+<h3 id="_18">Паттерн парсера<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<p>Каждый парсер реализует:
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_links</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Получает список ссылок из RSS или web."""</span>
+    <span class="c1"># yield (url, title, pub_date)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_resume</span><span class="p">(</span><span class="n">link</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Извлекает полный текст статьи."""</span>
+    <span class="c1"># return {caption, text, loadDate, pubDate, source, url}</span>
+</code></pre></div></p>
+<h3 id="_19">Расписание<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<p>Из <code>config.ini</code>:
+<div class="highlight"><pre><span></span><code><span class="k">[Schedule]</span>
+<span class="na">times</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">12:00, 15:00, 18:00, 21:00</span>
+</code></pre></div></p>
+<hr />
+<h2 id="_20">Конфигурация<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h2>
+<p>Файл: <code>web/config.py</code></p>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Env переменная</th>
+<th>По умолчанию</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SECRET_KEY</td>
+<td>SECRET_KEY</td>
+<td><code>gena-secret-...</code></td>
+<td>Ключ сессий Flask</td>
+</tr>
+<tr>
+<td>DB_CONFIG</td>
+<td>—</td>
+<td><code>192.168.10.125:5432</code></td>
+<td>PostgreSQL подключение</td>
+</tr>
+<tr>
+<td>OLLAMA_URL</td>
+<td>OLLAMA_URL</td>
+<td><code>http://192.168.10.113:11434/api/chat</code></td>
+<td>Ollama LLM endpoint</td>
+</tr>
+<tr>
+<td>OLLAMA_MODEL</td>
+<td>OLLAMA_MODEL</td>
+<td><code>qwen3.6:latest</code></td>
+<td>LLM модель</td>
+</tr>
+<tr>
+<td>OLLAMA_EMBED_URL</td>
+<td>OLLAMA_EMBED_URL</td>
+<td><code>http://192.168.10.113:11434/api/embed</code></td>
+<td>Embedding endpoint</td>
+</tr>
+<tr>
+<td>OLLAMA_EMBED_MODEL</td>
+<td>OLLAMA_EMBED_MODEL</td>
+<td><code>all-minilm</code></td>
+<td>Модель эмбеддингов</td>
+</tr>
+<tr>
+<td>NETWORK_SHARE_BASE</td>
+<td>REPORT_SHARE_PATH</td>
+<td><code>\\192.168.10.252\Public\!СВОДКИ\CC</code></td>
+<td>SMB путь для отчётов</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_21">Развёртывание<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h2>
+<h3 id="_22">Требования<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Python 3.10+</li>
+<li>PostgreSQL (для новостей)</li>
+<li>Ollama (для LLM + embeddings)</li>
+<li>Сетевой доступ к SMB share (для сохранения DOCX)</li>
+</ul>
+<h3 id="python">Зависимости Python<a class="headerlink" href="#python" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Flask, Flask-Login, Flask-SQLAlchemy, Flask-WTF
+python-dotenv
+psycopg2-binary
+python-docx
+scikit-learn
+requests
+chromadb
+markdown
+waitress (для production)
+</code></pre></div>
+<p>Установка:
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</code></pre></div></p>
+<h3 id="_23">Переменные окружения<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
+<p>Секреты в коде не хранятся. Скопируйте <code>.env.example</code> в <code>.env</code> и заполните:
+- <code>SECRET_KEY</code> — случайная строка;
+- <code>GENA_DB_PASS</code> — пароль PostgreSQL;
+- <code>REPORT_SHARE_PASS</code> — пароль SMB-пользователя.</p>
+<p>Без этих переменных приложение не запустится (fail-fast). Если БД пустая,
+администратор создаётся с паролем из <code>ADMIN_PASSWORD</code> или со случайным,
+который печатается в консоль один раз.</p>
+<h3 id="_24">Запуск<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Разработка</span>
+python<span class="w"> </span>-m<span class="w"> </span>web.app
+
+<span class="c1"># Production (Waitress)</span>
+<span class="nv">USE_WAITRESS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">PORT</span><span class="o">=</span><span class="m">5000</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>web.app
+</code></pre></div>
+<h3 id="_25">Структура файлов<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>media_parser_ru/
+├── web/                    # Flask приложение
+│   ├── app.py             # Роуты и API
+│   ├── auth.py            # Аутентификация
+│   ├── config.py          # Конфигурация
+│   ├── database.py        # ORM модели
+│   ├── services/          # Бизнес-логика
+│   │   ├── classifier.py  # ML + LLM
+│   │   ├── rag.py         # RAG-сервис
+│   │   ├── report_builder.py  # DOCX
+│   │   ├── network_share.py   # SMB
+│   │   └── tasks.py       # Фоновые задачи
+│   ├── static/            # CSS + JS
+│   └── templates/         # HTML (Jinja2)
+├── ParserbI/              # Парсеры (40+)
+├── models/                # ML pickle модели
+├── docs/                  # Документация + диаграммы
+└── uishka.py             # Legacy PyQt5 GUI
+</code></pre></div>
+<hr />
+<h2 id="_26">Диаграммы<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h2>
+<p>Все диаграммы в формате Graphviz (.dot) находятся в <code>docs/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>architecture.dot</code> / <code>.svg</code> / <code>.png</code></td>
+<td>Архитектура системы</td>
+</tr>
+<tr>
+<td><code>pipeline.dot</code> / <code>.svg</code> / <code>.png</code></td>
+<td>4-этапный pipeline классификации</td>
+</tr>
+<tr>
+<td><code>dataflow.dot</code> / <code>.svg</code> / <code>.png</code></td>
+<td>Потоки данных</td>
+</tr>
+<tr>
+<td><code>database.dot</code> / <code>.svg</code> / <code>.png</code></td>
+<td>Схема баз данных</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Перегенерация диаграмм:</strong>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>docs/
+dot<span class="w"> </span>-Tsvg<span class="w"> </span>architecture.dot<span class="w"> </span>-o<span class="w"> </span>architecture.svg
+dot<span class="w"> </span>-Tpng<span class="w"> </span>-Gdpi<span class="o">=</span><span class="m">150</span><span class="w"> </span>architecture.dot<span class="w"> </span>-o<span class="w"> </span>architecture.png
+</code></pre></div></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
+        
+          
+          <a href="user-guide.html" class="md-footer__link md-footer__link--prev" aria-label="Назад: Руководство пользователя">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Назад
+              </span>
+              <div class="md-ellipsis">
+                Руководство пользователя
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="telegram.html" class="md-footer__link md-footer__link--next" aria-label="Вперед: Telegram-каталог">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Вперед
+              </span>
+              <div class="md-ellipsis">
+                Telegram-каталог
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
