@@ -381,10 +381,17 @@ def send_email_for_date(target_date, force=False, manual=False,
 
 # ─── Синхронизация DOCX на другой сервер ────────────────────────
 
+def _is_dir_safe(path):
+    try:
+        return Path(path).is_dir()
+    except OSError:
+        return False
+
+
 def _ensure_sync_dest():
     """Проверяет приёмник и при необходимости монтирует UNC с явной учёткой."""
     dest = Path(DELIVERY_SYNC_DEST)
-    if dest.is_dir():
+    if _is_dir_safe(dest):
         return True
     print(f'[Sync] dest={DELIVERY_SYNC_DEST!r} user={DELIVERY_SYNC_USER!r} '
           f'pass_set={bool(DELIVERY_SYNC_PASS)}', flush=True)
@@ -414,7 +421,7 @@ def _ensure_sync_dest():
             print(f'[Sync] mount error: {type(exc).__name__}', flush=True)
             log.warning('Не удалось подключить каталог синхронизации: %s',
                         type(exc).__name__)
-    return dest.is_dir()
+    return _is_dir_safe(dest)
 
 
 def _sync_files(files, target_date):
