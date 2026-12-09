@@ -23,7 +23,7 @@ DEFAULT_DEST = r'\\192.168.11.250\Svodka_3A'
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument('--user', default=r'AP-OK\Администратор', help='SMB user, e.g. AP-OK\\Администратор')
+    parser.add_argument('--user', default='Администратор', help='SMB user, e.g. Администратор')
     parser.add_argument('--dest', default=DEFAULT_DEST, help='UNC destination')
     parser.add_argument('--restart', action='store_true', help='restart GeNA tasks after saving')
     args = parser.parse_args()
