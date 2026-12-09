@@ -38,13 +38,17 @@ def count_news(classified):
     return sum(len(items or []) for items in (classified or {}).values())
 
 
-def resolve_user_id(username, default=1):
-    """Id пользователя по логину (для авто-сводок, где нет current_user)."""
-    if not username:
+def resolve_user_id(value, default=1):
+    """Id пользователя по логину или числовому id (для авто-сводок)."""
+    if not value:
         return default
     try:
         from ..database import User
-        user = User.query.filter_by(username=username).first()
+        text_value = str(value).strip()
+        if text_value.isdigit():
+            user = db.session.get(User, int(text_value))
+        else:
+            user = User.query.filter_by(username=text_value).first()
         return user.id if user else default
     except Exception:
         traceback.print_exc()
