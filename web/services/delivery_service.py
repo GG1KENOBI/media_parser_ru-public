@@ -456,6 +456,9 @@ def _sync_files(files, target_date):
                         pass
                     word = None
 
+        if word_error:
+            log.warning('Word COM недоступен, копирую без обновления полей: %s',
+                        word_error)
         try:
             for source in files:
                 row = _new_log(
@@ -463,8 +466,6 @@ def _sync_files(files, target_date):
                     message=f'Синхронизация {source.name}',
                 )
                 try:
-                    if word_error:
-                        raise RuntimeError(f'Word COM недоступен: {word_error}')
                     if word is not None:
                         document = word.Documents.Open(str(source))
                         try:
