@@ -5,6 +5,7 @@
 задача ставится в Redis-очередь, поэтому рестарт web не прерывает сводку.
 """
 
+import logging
 import os
 import threading
 import time
