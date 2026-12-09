@@ -13,6 +13,7 @@ import logging
 import os
 import shutil
 import smtplib
+import subprocess
 import threading
 import time
 from datetime import date, datetime, timedelta
@@ -28,6 +29,8 @@ from ..config import (
     DELIVERY_LEGACY_STATE,
     DELIVERY_SOURCE,
     DELIVERY_SYNC_DEST,
+    DELIVERY_SYNC_USER,
+    DELIVERY_SYNC_PASS,
     EMAIL_BODY,
     EMAIL_CHECK_INTERVAL_MIN,
     EMAIL_CROP_PARAGRAPHS,
@@ -378,10 +381,30 @@ def send_email_for_date(target_date, force=False, manual=False,
 
 # ─── Синхронизация DOCX на другой сервер ────────────────────────
 
+def _ensure_sync_dest():
+    """Проверяет приёмник и при необходимости монтирует UNC с явной учёткой."""
+    dest = Path(DELIVERY_SYNC_DEST)
+    if dest.is_dir():
+        return True
+    if (os.name == 'nt'
+            and str(DELIVERY_SYNC_DEST).startswith('\\\\')
+            and DELIVERY_SYNC_USER
+            and DELIVERY_SYNC_PASS):
+        try:
+            subprocess.run(
+                ['net', 'use', str(DELIVERY_SYNC_DEST), DELIVERY_SYNC_PASS,
+                 f'/USER:{DELIVERY_SYNC_USER}', '/persistent:no'],
+                check=True, capture_output=True, text=True, timeout=15,
+            )
+        except Exception as exc:
+            log.warning('Не удалось подключить каталог синхронизации: %s', exc)
+    return dest.is_dir()
+
+
 def _sync_files(files, target_date):
     dest_dir = Path(DELIVERY_SYNC_DEST)
     results = {'copied': 0, 'skipped': 0, 'errors': 0}
-    if not dest_dir.is_dir():
+    if not _ensure_sync_dest():
         row = _new_log('sync', target_date.isoformat(),
                        message='Проверка каталога назначения')
         _finish_log(row, 'error', f'Каталог недоступен: {DELIVERY_SYNC_DEST}')
@@ -577,7 +600,7 @@ def overview():
     except OSError:
         source_ok = False
     try:
-        dest_ok = Path(DELIVERY_SYNC_DEST).is_dir()
+        dest_ok = _ensure_sync_dest()
     except OSError:
         dest_ok = False
     return {

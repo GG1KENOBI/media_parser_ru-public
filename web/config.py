@@ -101,6 +101,9 @@ DELIVERY_SOURCE = os.environ.get(
 DELIVERY_SYNC_DEST = os.environ.get(
     'DELIVERY_SYNC_DEST', r'\\192.168.11.250\Svodka_3A'
 )
+# Отдельные SMB-учётки для приёмника (если отличаются от REPORT_SHARE_*).
+DELIVERY_SYNC_USER = os.environ.get('DELIVERY_SYNC_USER', '').strip()
+DELIVERY_SYNC_PASS = os.environ.get('DELIVERY_SYNC_PASS', '').strip()
 DELIVERY_LEGACY_STATE = os.environ.get(
     'DELIVERY_LEGACY_STATE',
     r'C:\Users\user\Desktop\structured_project\runtime\send_state.json',
