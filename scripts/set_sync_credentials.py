@@ -39,28 +39,38 @@ def main() -> int:
         print('Empty password, cancelled')
         return 1
 
-    set_key(str(ENV_PATH), 'DELIVERY_SYNC_USER', args.user, quote_mode='always')
-    set_key(str(ENV_PATH), 'DELIVERY_SYNC_PASS', password, quote_mode='always')
-    print('Saved DELIVERY_SYNC_USER / DELIVERY_SYNC_PASS to .env')
+    try:
+        subprocess.run(
+            ['net', 'use', args.dest, '/delete', '/y'],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            stdin=subprocess.DEVNULL,
+        )
+        result = subprocess.run(
+            ['net', 'use', args.dest, password, f'/USER:{args.user}', '/persistent:no'],
+            capture_output=True,
+            text=True,
+            timeout=20,
+            stdin=subprocess.DEVNULL,
+        )
+    except subprocess.TimeoutExpired:
+        print('net use timed out; credentials were NOT saved')
+        return 1
 
-    subprocess.run(
-        ['net', 'use', args.dest, '/delete', '/y'],
-        capture_output=True,
-        text=True,
-        timeout=20,
-    )
-    result = subprocess.run(
-        ['net', 'use', args.dest, password, f'/USER:{args.user}', '/persistent:no'],
-        capture_output=True,
-        text=True,
-        timeout=20,
-    )
     print('net use rc:', result.returncode)
     if result.stdout.strip():
         print(result.stdout.strip())
     if result.stderr.strip():
         print(result.stderr.strip())
     print('destination exists:', Path(args.dest).is_dir())
+    if result.returncode != 0 or not Path(args.dest).is_dir():
+        print('Connection failed; credentials were NOT saved')
+        return 1
+
+    set_key(str(ENV_PATH), 'DELIVERY_SYNC_USER', args.user, quote_mode='always')
+    set_key(str(ENV_PATH), 'DELIVERY_SYNC_PASS', password, quote_mode='always')
+    print('Saved DELIVERY_SYNC_USER / DELIVERY_SYNC_PASS to .env')
 
     if args.restart:
         for task in ('GeNA2', 'GeNA2Worker', 'GeNA2Worker2', 'GeNA2Worker3'):

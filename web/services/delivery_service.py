@@ -394,14 +394,19 @@ def _ensure_sync_dest():
             subprocess.run(
                 ['net', 'use', str(DELIVERY_SYNC_DEST), '/delete', '/y'],
                 capture_output=True, text=True, timeout=15,
+                stdin=subprocess.DEVNULL,
             )
             subprocess.run(
                 ['net', 'use', str(DELIVERY_SYNC_DEST), DELIVERY_SYNC_PASS,
                  f'/USER:{DELIVERY_SYNC_USER}', '/persistent:no'],
                 check=True, capture_output=True, text=True, timeout=15,
+                stdin=subprocess.DEVNULL,
             )
+        except subprocess.TimeoutExpired:
+            log.warning('Таймаут подключения каталога синхронизации')
         except Exception as exc:
-            log.warning('Не удалось подключить каталог синхронизации: %s', exc)
+            log.warning('Не удалось подключить каталог синхронизации: %s',
+                        type(exc).__name__)
     return dest.is_dir()
 
 
