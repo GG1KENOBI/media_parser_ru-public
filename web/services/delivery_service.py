@@ -392,6 +392,10 @@ def _ensure_sync_dest():
             and DELIVERY_SYNC_PASS):
         try:
             subprocess.run(
+                ['net', 'use', str(DELIVERY_SYNC_DEST), '/delete', '/y'],
+                capture_output=True, text=True, timeout=15,
+            )
+            subprocess.run(
                 ['net', 'use', str(DELIVERY_SYNC_DEST), DELIVERY_SYNC_PASS,
                  f'/USER:{DELIVERY_SYNC_USER}', '/persistent:no'],
                 check=True, capture_output=True, text=True, timeout=15,

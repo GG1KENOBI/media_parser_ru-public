@@ -43,6 +43,12 @@ def main() -> int:
     set_key(str(ENV_PATH), 'DELIVERY_SYNC_PASS', password, quote_mode='always')
     print('Saved DELIVERY_SYNC_USER / DELIVERY_SYNC_PASS to .env')
 
+    subprocess.run(
+        ['net', 'use', args.dest, '/delete', '/y'],
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
     result = subprocess.run(
         ['net', 'use', args.dest, password, f'/USER:{args.user}', '/persistent:no'],
         capture_output=True,
