@@ -386,6 +386,8 @@ def _ensure_sync_dest():
     dest = Path(DELIVERY_SYNC_DEST)
     if dest.is_dir():
         return True
+    print(f'[Sync] dest={DELIVERY_SYNC_DEST!r} user={DELIVERY_SYNC_USER!r} '
+          f'pass_set={bool(DELIVERY_SYNC_PASS)}', flush=True)
     if (os.name == 'nt'
             and str(DELIVERY_SYNC_DEST).startswith('\\\\')
             and DELIVERY_SYNC_USER
@@ -396,15 +398,20 @@ def _ensure_sync_dest():
                 capture_output=True, text=True, timeout=15,
                 stdin=subprocess.DEVNULL,
             )
-            subprocess.run(
+            result = subprocess.run(
                 ['net', 'use', str(DELIVERY_SYNC_DEST), DELIVERY_SYNC_PASS,
                  f'/USER:{DELIVERY_SYNC_USER}', '/persistent:no'],
-                check=True, capture_output=True, text=True, timeout=15,
+                capture_output=True, text=True, timeout=15,
                 stdin=subprocess.DEVNULL,
             )
+            print(f'[Sync] net use rc={result.returncode} '
+                  f'out={result.stdout.strip()[:300]!r} '
+                  f'err={result.stderr.strip()[:300]!r}', flush=True)
         except subprocess.TimeoutExpired:
+            print('[Sync] net use timeout', flush=True)
             log.warning('Таймаут подключения каталога синхронизации')
         except Exception as exc:
+            print(f'[Sync] mount error: {type(exc).__name__}', flush=True)
             log.warning('Не удалось подключить каталог синхронизации: %s',
                         type(exc).__name__)
     return dest.is_dir()
